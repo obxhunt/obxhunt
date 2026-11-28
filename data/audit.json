@@ -1,6 +1,6 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-11-28T11:03:03.526Z",
+ "checkedAt": "2026-11-28T14:03:12.279Z",
  "asOf": "2026-11-28",
  "totals": {
   "listings": 851,
@@ -115,7 +115,7 @@
    "listedAt": "2025-03-23",
    "mls": "100493489",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/101-indian-kettle-rd/lid-P00800000GohHjDIrI6knep1uD9C2tXtiItdY8qK",
-   "cbUpdated": "2026-11-27T11:42"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "121-B Jarvis Landing #29",
@@ -160,7 +160,7 @@
    "listedAt": "2026-03-03",
    "mls": "100557731",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/111-shedders-walk/lid-P00800000H7DPpUyHOFvaRffeRSkFyxxHhUHm1cj",
-   "cbUpdated": "2026-11-28T01:02"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "110 Duck Ridge Village Court",
@@ -175,7 +175,7 @@
    "listedAt": "2026-04-01",
    "mls": "100564067",
    "url": "https://www.coldwellbanker.com/nc/duck/110-duck-ridge-village-ct/lid-P00800000H8hlJzoVOQ0KLzjAib3iHStdppGw6rB",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "106 William Tryon Court",
@@ -190,7 +190,7 @@
    "listedAt": "2026-04-03",
    "mls": "100564857",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/106-william-tryon-ct/lid-P00800000H8oAwNHwJtBACHxAMkaV7hClYuCvZAA",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "151 Carolina Club Drive",
@@ -220,7 +220,7 @@
    "listedAt": "2026-04-07",
    "mls": "100565332",
    "url": "https://www.coldwellbanker.com/nc/nags-head/104-e-blackman-st/lid-P00800000H90AMbIYqkHLdcwwfLpZmw5i7q28nCy",
-   "cbUpdated": "2026-11-28T04:01"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "108 Young Rider Lane",
@@ -235,7 +235,7 @@
    "listedAt": "2026-06-06",
    "mls": "100579646",
    "url": "https://www.coldwellbanker.com/nc/grandy/108-young-rider-ln/lid-P00800000HC7QAxFrwicnC8v1D7goyn6Y9bp5DvG",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "105 N Mallard Court N",
@@ -265,7 +265,7 @@
    "listedAt": "2026-07-04",
    "mls": "100586523",
    "url": "https://www.coldwellbanker.com/nc/duck/131-hillside-ct/lid-P00800000HDZ0LuQiX0ho48qI7QKn5XoydMtsPdq",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "115 Treasure Run",
@@ -280,7 +280,7 @@
    "listedAt": "2026-07-08",
    "mls": "100587198",
    "url": "https://www.coldwellbanker.com/nc/grandy/115-treasure-run--lot/lid-P00800000HDmBYs3zpRPVZospf7PGIi7Og19s9Ge",
-   "cbUpdated": "2026-11-28T04:01"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "104 Perry's Way",
@@ -295,7 +295,7 @@
    "listedAt": "2026-07-18",
    "mls": "100589889",
    "url": "https://www.coldwellbanker.com/nc/grandy/104-perrys-way/lid-P00800000HEGVrRYS585MdU6zii9lKltm6OdHO39",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "101 Edgewater Drive",
@@ -310,7 +310,7 @@
    "listedAt": "2026-07-21",
    "mls": "100590451",
    "url": "https://www.coldwellbanker.com/nc/grandy/101-edgewater-dr/lid-P00800000HERs8BZruvaeIkFHRMFk00S1eGyfaVn",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "3836 N Virginia Dare Trail Unit G-8",
@@ -325,7 +325,7 @@
    "listedAt": "2026-07-29",
    "mls": "100592169",
    "url": "https://www.coldwellbanker.com/nc/kitty-hawk/3836-virginia-dare-trl-n--g8/lid-P00800000HEpFcjVHxZYCj6lbjbjbpYGkZVY7lcs",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "100 Mercedes Court Unit A",
@@ -340,7 +340,7 @@
    "listedAt": "2026-08-01",
    "mls": "100593243",
    "url": "https://www.coldwellbanker.com/nc/grandy/100a-mercedes-ct/lid-P00800000HF1oxG3siYQ37VXBnD2Vo5quzfM8Hwl",
-   "cbUpdated": "2026-11-27T11:42"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "103 Sir John White Court",
@@ -355,7 +355,7 @@
    "listedAt": "2026-08-08",
    "mls": "100594868",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/103-sir-john-white-ct/lid-P00800000HAQWr6Yq3QZzZguhVdeMfd8zfc5hHs4",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:34"
   },
   {
    "address": "113 Briggs Street",
@@ -400,7 +400,7 @@
    "listedAt": "2026-09-21",
    "mls": "100604978",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/700-w-first-st--c7/lid-P00800000HHeZx7HAgewiDf1xSFmm1iERn3Q7CsU",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "111 Indian Kettle Road",
@@ -430,7 +430,7 @@
    "listedAt": "2026-09-25",
    "mls": "100606222",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/164-shingle-landing-ln/lid-P00800000HHrvpHB342JNn5Dy2rftOtQ2PBM4ql6",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "213 W Amberjack Court",
@@ -445,7 +445,7 @@
    "listedAt": "2026-09-30",
    "mls": "100607165",
    "url": "https://www.coldwellbanker.com/nc/nags-head/213-w-amberjack-ct/lid-P00800000HHusonX6xGvbDTCLxu9ueC4fnYT88O2",
-   "cbUpdated": "2026-11-27T11:42"
+   "cbUpdated": "2026-11-28T11:34"
   },
   {
    "address": "217 W Walker Street",
@@ -460,7 +460,7 @@
    "listedAt": "2026-10-08",
    "mls": "100609128",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/217-w-walker-st/lid-P00800000HIXm6QqtJZ2ojqvOeDdAEQKrcsrBTmy",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "243 Colonial Beach Road",
@@ -475,7 +475,7 @@
    "listedAt": "2026-10-13",
    "mls": "100610051",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/243-colonial-beach-rd/lid-P00800000HInfi0u7DDsW28lEp6LCKBpKSgj37Tq",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "112 Duck Ridge Village Court",
@@ -490,7 +490,7 @@
    "listedAt": "2026-10-19",
    "mls": "100611266",
    "url": "https://www.coldwellbanker.com/nc/duck/112-duck-ridge-village-ct/lid-P00800000HJ6wO0q66BxB4C23GsB8YMadHlXEXHg",
-   "cbUpdated": "2026-11-27T11:42"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "117 Old Nc Highway 345",
@@ -535,7 +535,7 @@
    "listedAt": "2026-10-28",
    "mls": "100612993",
    "url": "https://www.coldwellbanker.com/nc/kitty-hawk/4712-n-croatan-hwy/lid-P00800000HJZV2Xvx1VNLX4aJCQIBrUAb2MkQagX",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:34"
   },
   {
    "address": "179 Kilmarlic Club Drive",
@@ -550,7 +550,7 @@
    "listedAt": "2026-10-29",
    "mls": "100613353",
    "url": "https://www.coldwellbanker.com/nc/powells-point/179-kilmarlic-club-dr/lid-P00800000HJdNjjC6kEFZVxJo48bAhYoRjMdmjE6",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "108 Raleigh Avenue",
@@ -625,7 +625,7 @@
    "listedAt": "2026-11-12",
    "mls": "100616138",
    "url": "https://www.coldwellbanker.com/nc/powells-point/175-west-side-ln/lid-P00800000HKM0oJcoqugRzulhRGh4UJ5sHxex9HI",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "0 Caratoke Highway",
@@ -640,7 +640,7 @@
    "listedAt": "2026-11-20",
    "mls": "100617623",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/0-caratoke-hwy/lid-P00800000HKlPOskZtP62GJBq1UAJLifNACKNRCP",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "1825 N Virginia Dare Trail",
@@ -655,7 +655,7 @@
    "listedAt": "2026-11-25",
    "mls": "100618484",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1825-n-virginia-dare-trl/lid-P00800000HL1vOrTRRJ3UaR7feM1WlpxMtsjc9iL",
-   "cbUpdated": "2026-11-27T11:41"
+   "cbUpdated": "2026-11-28T11:33"
   },
   {
    "address": "1205 S Virginia Dare Trail",
@@ -670,7 +670,7 @@
    "listedAt": "2026-11-27",
    "mls": "100618549",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1205-s-virginia-dare-trl/lid-P00800000HL5aaLSMxjIMYTx9dgBtNwH76WdMc0i",
-   "cbUpdated": "2026-11-27T13:04"
+   "cbUpdated": "2026-11-28T11:33"
   }
  ]
 }
