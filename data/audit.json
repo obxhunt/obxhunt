@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-11-30T14:02:54.501Z",
+ "checkedAt": "2026-11-30T17:03:10.645Z",
  "asOf": "2026-11-30",
  "totals": {
   "listings": 856,
   "active": 510,
-  "pending": 165,
+  "pending": 163,
   "gone": 65
  },
  "onMarketByTown": {
@@ -14,8 +14,8 @@
   "Powells Point": 20,
   "Harbinger": 2,
   "Kitty Hawk": 64,
-  "Southern Shores": 36,
-  "Kill Devil Hills": 226,
+  "Southern Shores": 35,
+  "Kill Devil Hills": 225,
   "Jarvisburg": 37,
   "Nags Head": 132,
   "Duck": 42,
@@ -56,21 +56,6 @@
    "mls": "131757",
    "url": "https://www.coldwellbanker.com/nc/nags-head/8530-s-old-oregon-inlet-rd/lid-P00800000H60tjiP2ysjVt0D8kSrteyBZt5pW9bZ",
    "cbUpdated": "2026-11-17T16:46"
-  },
-  {
-   "address": "1601 Harbour View Drive",
-   "town": "Kill Devil Hills",
-   "price": 885000,
-   "status": "Pending",
-   "kind": "house",
-   "beds": 4,
-   "baths": 5,
-   "sqft": 3100,
-   "acres": null,
-   "listedAt": "2026-02-09",
-   "mls": "131763",
-   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1601-harbour-view-dr/lid-P00800000GpTGBm2orvvouolDklXvs7Tvb8rlwLP",
-   "cbUpdated": "2026-11-17T09:27"
   },
   {
    "address": "343 Sea Oats Trail",
@@ -180,7 +165,7 @@
   {
    "address": "107 W Gray Eagle Street Unit 102",
    "town": "Nags Head",
-   "price": 450000,
+   "price": 430000,
    "status": "Active",
    "kind": "condo",
    "beds": 2,
@@ -190,7 +175,7 @@
    "listedAt": "2026-02-26",
    "mls": "131930",
    "url": "https://www.coldwellbanker.com/nc/nags-head/107-w-gray-eagle-st-unit-102/lid-P00800000H6wivcnddZrHHvNP12ULYNLSX1VUv1v",
-   "cbUpdated": "2026-11-25T17:37"
+   "cbUpdated": "2026-11-30T16:19"
   },
   {
    "address": "247 Kilmarlic Club Drive",
@@ -761,6 +746,21 @@
    "mls": "132710",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1710-s-virginia-dare-trl-apt-202n/lid-P00800000HHLJEgx4Xx3hVObBLg4jJDDkh11PEQp",
    "cbUpdated": "2026-11-17T16:46"
+  },
+  {
+   "address": "1812 Creek Street",
+   "town": "Kill Devil Hills",
+   "price": 519000,
+   "status": "Active",
+   "kind": "house",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1009,
+   "acres": null,
+   "listedAt": "2026-05-01",
+   "mls": "132720",
+   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1812-creek-st/lid-P00800000HAGEq5rJolZ14blrRKivR0NIyedaOpq",
+   "cbUpdated": "2026-11-27T01:05"
   }
  ]
 }
