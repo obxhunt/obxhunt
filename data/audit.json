@@ -1,21 +1,21 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-01T14:03:13.636Z",
+ "checkedAt": "2026-12-01T17:03:23.160Z",
  "asOf": "2026-12-01",
  "totals": {
-  "listings": 857,
-  "active": 510,
+  "listings": 859,
+  "active": 512,
   "pending": 161,
   "gone": 66
  },
  "onMarketByTown": {
   "Point Harbor": 4,
-  "Manteo": 54,
+  "Manteo": 55,
   "Powells Point": 20,
   "Harbinger": 2,
   "Kitty Hawk": 65,
   "Southern Shores": 35,
-  "Kill Devil Hills": 223,
+  "Kill Devil Hills": 224,
   "Jarvisburg": 37,
   "Nags Head": 132,
   "Duck": 42,
