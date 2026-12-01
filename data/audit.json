@@ -1,25 +1,25 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-01T20:03:02.957Z",
+ "checkedAt": "2026-12-01T23:03:09.852Z",
  "asOf": "2026-12-01",
  "totals": {
-  "listings": 859,
-  "active": 513,
-  "pending": 155,
+  "listings": 861,
+  "active": 514,
+  "pending": 154,
   "gone": 66
  },
  "onMarketByTown": {
   "Point Harbor": 4,
-  "Manteo": 54,
+  "Manteo": 53,
   "Powells Point": 20,
   "Harbinger": 2,
   "Kitty Hawk": 65,
-  "Southern Shores": 34,
-  "Kill Devil Hills": 224,
+  "Southern Shores": 35,
+  "Kill Devil Hills": 223,
   "Jarvisburg": 36,
   "Nags Head": 132,
   "Duck": 42,
-  "Grandy": 50,
+  "Grandy": 51,
   "Wanchese": 5
  },
  "batch": 3,
@@ -175,7 +175,7 @@
    "listedAt": "2026-05-08",
    "mls": "132793",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/815-s-virginia-dare-trl--210/lid-P00800000HHLJF7UVM8n3ZCKhl76z2gKlj1geAAc",
-   "cbUpdated": "2026-11-25T17:37"
+   "cbUpdated": "2026-12-01T22:04"
   },
   {
    "address": "147 Carolina Club Drive",
