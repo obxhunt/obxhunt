@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-02T17:03:14.583Z",
+ "checkedAt": "2026-12-02T20:03:15.065Z",
  "asOf": "2026-12-02",
  "totals": {
-  "listings": 863,
-  "active": 512,
-  "pending": 155,
+  "listings": 864,
+  "active": 513,
+  "pending": 154,
   "gone": 69
  },
  "onMarketByTown": {
@@ -13,9 +13,9 @@
   "Manteo": 52,
   "Powells Point": 20,
   "Harbinger": 2,
-  "Kitty Hawk": 66,
+  "Kitty Hawk": 65,
   "Southern Shores": 36,
-  "Kill Devil Hills": 223,
+  "Kill Devil Hills": 224,
   "Jarvisburg": 36,
   "Nags Head": 131,
   "Duck": 42,
@@ -220,7 +220,7 @@
    "listedAt": "2026-06-25",
    "mls": "133284",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/218-w-archdale-st/lid-P00800000HD7IKYkc3VQtlld6OqfbFXnauwVSzlY",
-   "cbUpdated": "2026-11-28T20:53"
+   "cbUpdated": "2026-12-02T17:17"
   },
   {
    "address": "321 Wax Myrtle Trail",
@@ -265,7 +265,7 @@
    "listedAt": "2026-07-01",
    "mls": "133325",
    "url": "https://www.coldwellbanker.com/nc/nags-head/4124-w-drifting-sands-ct/lid-P00800000HDPap5Lmtf31XkIxoaI3gs1xVpBdBfX",
-   "cbUpdated": "2026-12-01T22:04"
+   "cbUpdated": "2026-12-02T16:47"
   },
   {
    "address": "921 Colington Drive",
@@ -685,7 +685,7 @@
    "listedAt": "2026-07-16",
    "mls": "133479",
    "url": "https://www.coldwellbanker.com/nc/nags-head/111-sea-holly-ct/lid-P00800000HECNq82orjkzCOcAsjUqIiDSTFBhmf7",
-   "cbUpdated": "2026-12-02T12:25"
+   "cbUpdated": "2026-12-02T16:46"
   },
   {
    "address": "833 Lindbergh Berry Road",
