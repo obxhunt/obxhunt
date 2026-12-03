@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-03T11:02:57.692Z",
+ "checkedAt": "2026-12-03T17:03:05.936Z",
  "asOf": "2026-12-03",
  "totals": {
   "listings": 864,
-  "active": 506,
-  "pending": 154,
+  "active": 505,
+  "pending": 155,
   "gone": 76
  },
  "onMarketByTown": {
