@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-04T20:02:53.628Z",
+ "checkedAt": "2026-12-04T23:02:53.974Z",
  "asOf": "2026-12-04",
  "totals": {
-  "listings": 874,
-  "active": 509,
-  "pending": 151,
+  "listings": 875,
+  "active": 510,
+  "pending": 150,
   "gone": 80
  },
  "onMarketByTown": {
@@ -15,10 +15,10 @@
   "Harbinger": 2,
   "Kitty Hawk": 67,
   "Southern Shores": 34,
-  "Kill Devil Hills": 219,
+  "Kill Devil Hills": 218,
   "Jarvisburg": 35,
   "Nags Head": 128,
-  "Duck": 42,
+  "Duck": 43,
   "Grandy": 51,
   "Wanchese": 5
  },
@@ -27,21 +27,6 @@
  "batchSize": 52,
  "rotationKey": "2026-12-04",
  "sample": [
-  {
-   "address": "4237 Lindbergh Avenue",
-   "town": "Kitty Hawk",
-   "price": 715000,
-   "status": "Active",
-   "kind": "house",
-   "beds": 4,
-   "baths": 2,
-   "sqft": 1245,
-   "acres": null,
-   "listedAt": "2026-10-18",
-   "mls": "134412",
-   "url": "https://www.coldwellbanker.com/nc/kitty-hawk/4237-lindbergh-ave/lid-P00800000HJ3Rct66vULbhPtum0txLKWwc0IAjey",
-   "cbUpdated": "2026-11-28T17:11"
-  },
   {
    "address": "4315 W Soundside Road",
    "town": "Nags Head",
@@ -280,7 +265,7 @@
    "listedAt": "2026-10-22",
    "mls": "134445",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/405-n-memorial-blvd/lid-P00800000HJFzQF6EN4Efn8QGwzn6b8QIAR7xluP",
-   "cbUpdated": "2026-11-17T09:27"
+   "cbUpdated": "2026-12-04T22:12"
   },
   {
    "address": "161 Kilmarlic Club",
@@ -765,7 +750,7 @@
   {
    "address": "933 Pirates Way 933",
    "town": "Manteo",
-   "price": 585000,
+   "price": 559000,
    "status": "Active",
    "kind": "condo",
    "beds": 2,
@@ -775,7 +760,7 @@
    "listedAt": "2026-11-03",
    "mls": "134547",
    "url": "https://www.coldwellbanker.com/nc/manteo/933-pirates-way/lid-P00800000HJtPoO2QIf75MtospGZ9k11rsioT3Zm",
-   "cbUpdated": "2026-11-25T17:37"
+   "cbUpdated": "2026-12-04T19:37"
   },
   {
    "address": "337 Mother Vineyard Road",
@@ -806,6 +791,21 @@
    "mls": "134552",
    "url": "https://www.coldwellbanker.com/nc/kitty-hawk/4309-shady-ln/lid-P00800000HJvxdELuk0VxCalKwOVx5DUL7cSviVW",
    "cbUpdated": "2026-11-30T16:19"
+  },
+  {
+   "address": "2060 Martins Point Road",
+   "town": "Kitty Hawk",
+   "price": 875000,
+   "status": "Active",
+   "kind": "lot",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 0.9,
+   "listedAt": "2026-11-04",
+   "mls": "134554",
+   "url": "https://www.coldwellbanker.com/nc/kitty-hawk/2060-martins-point-rd/lid-P00800000HJwcdiXxaZJmmqtH4q5tS3B0eke6BCN",
+   "cbUpdated": "2026-11-17T16:46"
   }
  ]
 }
