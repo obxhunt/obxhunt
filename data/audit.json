@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-06T20:02:43.219Z",
+ "checkedAt": "2026-12-06T23:02:48.199Z",
  "asOf": "2026-12-06",
  "totals": {
-  "listings": 879,
-  "active": 507,
+  "listings": 880,
+  "active": 508,
   "pending": 149,
   "gone": 85
  },
@@ -19,7 +19,7 @@
   "Jarvisburg": 36,
   "Nags Head": 128,
   "Duck": 41,
-  "Grandy": 51,
+  "Grandy": 52,
   "Wanchese": 5
  },
  "batch": 11,
@@ -235,7 +235,7 @@
    "listedAt": "2026-11-25",
    "mls": "134738",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/102-sunset-dr/lid-P00800000HKzA42BlarrhMhmr3DFHNgOp2GwSiq0",
-   "cbUpdated": "2026-12-06T17:23"
+   "cbUpdated": "2026-12-06T22:01"
   },
   {
    "address": "186 Charleston Drive",
@@ -658,6 +658,21 @@
    "cbUpdated": "2026-12-06T17:23"
   },
   {
+   "address": "135 Walnut Island Boulevard",
+   "town": "Grandy",
+   "price": 200000,
+   "status": "Active",
+   "kind": "lot",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": null,
+   "listedAt": "2026-12-06",
+   "mls": "134802",
+   "url": "https://www.coldwellbanker.com/nc/grandy/135-walnut-island-blvd/lid-P00800000HLb7RaxueBVaYKSctCqD6WKMv94DBUl",
+   "cbUpdated": "2026-12-06T22:57"
+  },
+  {
    "address": "2101 Colington Road",
    "town": "Kill Devil Hills",
    "price": 160000,
@@ -790,21 +805,6 @@
    "listedAt": "2026-06-11",
    "mls": "10639320",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/114-indian-kettle-rd/lid-P00800000HCOHj1llYZJZbQeW3mLSBy8BSkccBt3",
-   "cbUpdated": "2026-12-06T10:24"
-  },
-  {
-   "address": "110 Indian Kettle Road",
-   "town": "Jarvisburg",
-   "price": 159900,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 0.92,
-   "listedAt": "2026-06-11",
-   "mls": "10639324",
-   "url": "https://www.coldwellbanker.com/nc/jarvisburg/110-indian-kettle-rd/lid-P00800000HCOHisvHxAjmupPLFy02HTk5Gso95U3",
    "cbUpdated": "2026-12-06T10:24"
   }
  ]
