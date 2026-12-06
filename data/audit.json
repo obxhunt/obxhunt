@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-06T14:02:50.410Z",
+ "checkedAt": "2026-12-06T17:02:49.790Z",
  "asOf": "2026-12-06",
  "totals": {
-  "listings": 878,
-  "active": 505,
+  "listings": 879,
+  "active": 506,
   "pending": 150,
   "gone": 85
  },
@@ -13,7 +13,7 @@
   "Manteo": 53,
   "Powells Point": 20,
   "Harbinger": 2,
-  "Kitty Hawk": 68,
+  "Kitty Hawk": 69,
   "Southern Shores": 33,
   "Kill Devil Hills": 214,
   "Jarvisburg": 36,
@@ -670,7 +670,7 @@
    "listedAt": "2025-07-23",
    "mls": "10111013",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2101-colington-rd/lid-P00800000Gvez7KRZkAJoj5iZQGKBOAWCaOvqyy5",
-   "cbUpdated": "2026-12-05T15:21"
+   "cbUpdated": "2026-12-06T15:34"
   },
   {
    "address": "105 Indian Kettle Road",
