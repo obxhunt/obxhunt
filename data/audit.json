@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-08T20:02:52.452Z",
+ "checkedAt": "2026-12-08T23:02:50.249Z",
  "asOf": "2026-12-08",
  "totals": {
-  "listings": 885,
-  "active": 505,
+  "listings": 887,
+  "active": 506,
   "pending": 143,
   "gone": 89
  },
@@ -13,12 +13,12 @@
   "Manteo": 51,
   "Powells Point": 20,
   "Harbinger": 2,
-  "Kitty Hawk": 69,
+  "Kitty Hawk": 68,
   "Southern Shores": 31,
   "Kill Devil Hills": 214,
-  "Jarvisburg": 35,
+  "Jarvisburg": 36,
   "Nags Head": 124,
-  "Duck": 41,
+  "Duck": 42,
   "Grandy": 52,
   "Wanchese": 5
  },
