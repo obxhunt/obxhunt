@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-09T11:03:11.401Z",
+ "checkedAt": "2026-12-09T14:02:59.200Z",
  "asOf": "2026-12-09",
  "totals": {
-  "listings": 888,
-  "active": 504,
+  "listings": 889,
+  "active": 505,
   "pending": 144,
   "gone": 91
  },
@@ -19,7 +19,7 @@
   "Jarvisburg": 36,
   "Nags Head": 125,
   "Duck": 41,
-  "Grandy": 52,
+  "Grandy": 53,
   "Wanchese": 5
  },
  "batch": 2,
