@@ -1,25 +1,25 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-10T20:03:03.081Z",
+ "checkedAt": "2026-12-10T23:02:49.213Z",
  "asOf": "2026-12-10",
  "totals": {
   "listings": 897,
-  "active": 508,
-  "pending": 146,
+  "active": 509,
+  "pending": 141,
   "gone": 91
  },
  "onMarketByTown": {
   "Point Harbor": 4,
-  "Manteo": 51,
+  "Manteo": 50,
   "Powells Point": 20,
   "Harbinger": 2,
   "Kitty Hawk": 70,
   "Southern Shores": 30,
-  "Kill Devil Hills": 213,
+  "Kill Devil Hills": 212,
   "Jarvisburg": 35,
   "Nags Head": 130,
   "Duck": 41,
-  "Grandy": 53,
+  "Grandy": 51,
   "Wanchese": 5
  },
  "batch": 3,
@@ -27,21 +27,6 @@
  "batchSize": 51,
  "rotationKey": "2026-12-10",
  "sample": [
-  {
-   "address": "422 W Villa Dunes Drive",
-   "town": "Nags Head",
-   "price": 1049000,
-   "status": "Active",
-   "kind": "house",
-   "beds": 4,
-   "baths": 5,
-   "sqft": 5470,
-   "acres": null,
-   "listedAt": "2026-05-13",
-   "mls": "132844",
-   "url": "https://www.coldwellbanker.com/nc/nags-head/422-w-villa-dunes-dr/lid-P00800000HAt7GDm2zPEkviiYq8eSLXKGk7oL8F8",
-   "cbUpdated": "2026-12-04T18:55"
-  },
   {
    "address": "1144 Burnside Road",
    "town": "Manteo",
@@ -790,6 +775,21 @@
    "listedAt": "2026-07-03",
    "mls": "133347",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1200-wrightsville-blvd/lid-P00800000HDWI28n0RGCVdxMunqRRBb9DnDn0jf0",
+   "cbUpdated": "2026-11-17T16:46"
+  },
+  {
+   "address": "7545 S Virginia Dare Trail",
+   "town": "Nags Head",
+   "price": 595000,
+   "status": "Active",
+   "kind": "lot",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": null,
+   "listedAt": "2026-07-04",
+   "mls": "133354",
+   "url": "https://www.coldwellbanker.com/nc/nags-head/7545-s-virginia-dare-trl--0/lid-P00800000HHLJEgx4Xx3hVObBLg4jJDBcy5qpZUK",
    "cbUpdated": "2026-11-17T16:46"
   }
  ]
