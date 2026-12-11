@@ -1,6 +1,6 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-11T11:03:05.444Z",
+ "checkedAt": "2026-12-11T14:03:08.019Z",
  "asOf": "2026-12-11",
  "totals": {
   "listings": 897,
@@ -85,7 +85,7 @@
    "listedAt": "2026-07-08",
    "mls": "133378",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/706-w-3rd-st/lid-P00800000HDjuSLENCC56DAWwmiSpTMzwk4IXCAd",
-   "cbUpdated": "2026-12-11T03:55"
+   "cbUpdated": "2026-12-11T12:10"
   },
   {
    "address": "1303 Swordfish Way",
@@ -490,7 +490,7 @@
    "listedAt": "2026-07-21",
    "mls": "133523",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2038-n-virginia-dare-trl/lid-P00800000HES0T87kC6ihh9xaEJos0m0GmlEhJFW",
-   "cbUpdated": "2026-12-11T01:07"
+   "cbUpdated": "2026-12-11T12:56"
   },
   {
    "address": "118 Weir Point Drive",
@@ -730,7 +730,7 @@
    "listedAt": "2026-08-06",
    "mls": "133649",
    "url": "https://www.coldwellbanker.com/nc/grandy/108-bridge-view-dr-s/lid-P00800000HFHJfr1jxTbm1aghms38yVIzDcLk2Uq",
-   "cbUpdated": "2026-12-11T01:07"
+   "cbUpdated": "2026-12-11T12:55"
   },
   {
    "address": "2016 S Virginia Dare Trail Unit 202",
