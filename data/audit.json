@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-11T17:03:24.973Z",
+ "checkedAt": "2026-12-11T20:02:51.661Z",
  "asOf": "2026-12-11",
  "totals": {
-  "listings": 897,
-  "active": 509,
-  "pending": 138,
+  "listings": 900,
+  "active": 510,
+  "pending": 134,
   "gone": 91
  },
  "onMarketByTown": {
@@ -15,18 +15,48 @@
   "Harbinger": 2,
   "Kitty Hawk": 69,
   "Southern Shores": 30,
-  "Kill Devil Hills": 210,
-  "Jarvisburg": 35,
+  "Kill Devil Hills": 208,
+  "Jarvisburg": 37,
   "Nags Head": 130,
   "Duck": 41,
-  "Grandy": 51,
+  "Grandy": 48,
   "Wanchese": 5
  },
  "batch": 4,
  "batches": 12,
- "batchSize": 51,
+ "batchSize": 50,
  "rotationKey": "2026-12-11",
  "sample": [
+  {
+   "address": "7545 S Virginia Dare Trail",
+   "town": "Nags Head",
+   "price": 595000,
+   "status": "Active",
+   "kind": "lot",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": null,
+   "listedAt": "2026-07-04",
+   "mls": "133354",
+   "url": "https://www.coldwellbanker.com/nc/nags-head/7545-s-virginia-dare-trl--0/lid-P00800000HHLJEgx4Xx3hVObBLg4jJDBcy5qpZUK",
+   "cbUpdated": "2026-11-17T16:46"
+  },
+  {
+   "address": "0 Ridgeview Way Lot 18",
+   "town": "Nags Head",
+   "price": 309900,
+   "status": "Pending",
+   "kind": "lot",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 0.46,
+   "listedAt": "2026-07-04",
+   "mls": "133356",
+   "url": "https://www.coldwellbanker.com/nc/nags-head/0-ridgeview-way--18/lid-P00800000HHLJEpnY9LdUBzqM9UQ9DhbdD26MBU9",
+   "cbUpdated": "2026-12-02T23:10"
+  },
   {
    "address": "1330 Coral Drive",
    "town": "Kill Devil Hills",
@@ -325,7 +355,7 @@
    "listedAt": "2026-07-16",
    "mls": "133472",
    "url": "https://www.coldwellbanker.com/nc/kitty-hawk/4236-seascape-dr/lid-P00800000HEBy9uwj7Ez5kwUjWMcG2Lt0vXHb9Dr",
-   "cbUpdated": "2026-12-11T02:50"
+   "cbUpdated": "2026-12-11T18:26"
   },
   {
    "address": "8235 S Old Oregon Inlet Road",
@@ -490,7 +520,7 @@
    "listedAt": "2026-07-21",
    "mls": "133523",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2038-n-virginia-dare-trl/lid-P00800000HES0T87kC6ihh9xaEJos0m0GmlEhJFW",
-   "cbUpdated": "2026-12-11T12:56"
+   "cbUpdated": "2026-12-11T19:53"
   },
   {
    "address": "118 Weir Point Drive",
@@ -566,21 +596,6 @@
    "mls": "133545",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1014-s-virginia-dare-trl-apt-301/lid-P00800000HHLJEGPdjlKLRarewF2TZk62MnrIFig",
    "cbUpdated": "2026-11-17T16:46"
-  },
-  {
-   "address": "2007 Phoebus Street",
-   "town": "Kill Devil Hills",
-   "price": 529000,
-   "status": "Pending",
-   "kind": "house",
-   "beds": 3,
-   "baths": 2,
-   "sqft": 1286,
-   "acres": null,
-   "listedAt": "2026-07-29",
-   "mls": "133578",
-   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2007-phoebus-st/lid-P00800000HErnP0aBXmYwBzIvO7Sslw1aAY3ouOp",
-   "cbUpdated": "2026-11-17T09:27"
   },
   {
    "address": "203 Calvin Street",
@@ -730,7 +745,7 @@
    "listedAt": "2026-08-06",
    "mls": "133649",
    "url": "https://www.coldwellbanker.com/nc/grandy/108-bridge-view-dr-s/lid-P00800000HFHJfr1jxTbm1aghms38yVIzDcLk2Uq",
-   "cbUpdated": "2026-12-11T12:55"
+   "cbUpdated": "2026-12-11T19:52"
   },
   {
    "address": "2016 S Virginia Dare Trail Unit 202",
@@ -761,36 +776,6 @@
    "mls": "133665",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/313-sir-chandler-dr/lid-P00800000HFKf3gUVpDm871ix9XxiFqCB6JcZEmG",
    "cbUpdated": "2026-11-26T16:49"
-  },
-  {
-   "address": "5218 Niblick Court",
-   "town": "Nags Head",
-   "price": 549500,
-   "status": "Active",
-   "kind": "house",
-   "beds": 3,
-   "baths": 2,
-   "sqft": 1175,
-   "acres": null,
-   "listedAt": "2026-08-07",
-   "mls": "133668",
-   "url": "https://www.coldwellbanker.com/nc/nags-head/5218-w-niblick-ct/lid-P00800000HFKnDDKBqgjMXNrJfXtPNQ03BIHRV52",
-   "cbUpdated": "2026-11-17T16:46"
-  },
-  {
-   "address": "0 Pond Road Lots 9&11",
-   "town": "Wanchese",
-   "price": 272500,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 12.63,
-   "listedAt": "2026-08-07",
-   "mls": "133671",
-   "url": "https://www.coldwellbanker.com/nc/wanchese/0-pond-rd-lot-911/lid-P00800000HHLJEgx4Xx3hVObBLg4jJDBiCXpo7AR",
-   "cbUpdated": "2026-11-17T16:46"
   }
  ]
 }
