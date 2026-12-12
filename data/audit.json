@@ -1,6 +1,6 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-12T14:02:52.729Z",
+ "checkedAt": "2026-12-12T17:02:41.367Z",
  "asOf": "2026-12-12",
  "totals": {
   "listings": 902,
@@ -550,7 +550,7 @@
    "listedAt": "2026-08-28",
    "mls": "133904",
    "url": "https://www.coldwellbanker.com/nc/grandy/106-admirals-view-dr/lid-P00800000HGQGyfmw32YG5cSyC9lXhioSpOrAyNt",
-   "cbUpdated": "2026-12-12T13:01"
+   "cbUpdated": "2026-12-12T16:28"
   },
   {
    "address": "337 Sea Oats Trail",
