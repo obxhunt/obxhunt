@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-13T17:02:55.874Z",
+ "checkedAt": "2026-12-13T20:02:42.865Z",
  "asOf": "2026-12-13",
  "totals": {
-  "listings": 902,
+  "listings": 903,
   "active": 508,
-  "pending": 130,
+  "pending": 131,
   "gone": 95
  },
  "onMarketByTown": {
@@ -15,7 +15,7 @@
   "Harbinger": 2,
   "Kitty Hawk": 69,
   "Southern Shores": 30,
-  "Kill Devil Hills": 204,
+  "Kill Devil Hills": 205,
   "Jarvisburg": 39,
   "Nags Head": 128,
   "Duck": 41,
