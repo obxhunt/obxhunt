@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-14T17:02:50.272Z",
+ "checkedAt": "2026-12-14T20:03:16.507Z",
  "asOf": "2026-12-14",
  "totals": {
   "listings": 903,
-  "active": 503,
-  "pending": 131,
+  "active": 504,
+  "pending": 130,
   "gone": 100
  },
  "onMarketByTown": {
@@ -340,7 +340,7 @@
    "listedAt": "2026-10-03",
    "mls": "134257",
    "url": "https://www.coldwellbanker.com/nc/southern-shores/88-s-dogwood-trl/lid-P00800000HIFSrXAXRZqTedhu7ZjsftKrJIo7Nve",
-   "cbUpdated": "2026-11-17T16:46"
+   "cbUpdated": "2026-12-14T18:55"
   },
   {
    "address": "100 Stratton Lane",
