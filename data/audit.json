@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-17T17:02:52.015Z",
+ "checkedAt": "2026-12-17T20:02:54.805Z",
  "asOf": "2026-12-17",
  "totals": {
-  "listings": 912,
-  "active": 504,
-  "pending": 119,
+  "listings": 915,
+  "active": 506,
+  "pending": 120,
   "gone": 107
  },
  "onMarketByTown": {
@@ -15,7 +15,7 @@
   "Harbinger": 2,
   "Kitty Hawk": 67,
   "Southern Shores": 30,
-  "Kill Devil Hills": 201,
+  "Kill Devil Hills": 204,
   "Jarvisburg": 39,
   "Nags Head": 123,
   "Duck": 40,
@@ -205,7 +205,7 @@
    "listedAt": "2026-11-18",
    "mls": "134678",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/168-watersedge-dr/lid-P00800000HKfWDmHZDfsRtmu3Nc6XkZOHHNKtQHn",
-   "cbUpdated": "2026-11-26T16:49"
+   "cbUpdated": "2026-12-17T17:21"
   },
   {
    "address": "353 Soundview Drive",
@@ -280,7 +280,7 @@
    "listedAt": "2026-11-19",
    "mls": "134687",
    "url": "https://www.coldwellbanker.com/nc/nags-head/2804-s-memorial-ave/lid-P00800000HKib9PuQR7C5A40QIK2yTOvnDioINIj",
-   "cbUpdated": "2026-12-17T05:06"
+   "cbUpdated": "2026-12-17T16:47"
   },
   {
    "address": "117 Sea Colony Drive Unit 211 B",
@@ -330,7 +330,7 @@
   {
    "address": "79 S Dogwood Trail",
    "town": "Southern Shores",
-   "price": 759000,
+   "price": 745000,
    "status": "Active",
    "kind": "house",
    "beds": 3,
@@ -340,7 +340,7 @@
    "listedAt": "2026-11-20",
    "mls": "134695",
    "url": "https://www.coldwellbanker.com/nc/southern-shores/79-s-dogwood-trl/lid-P00800000HKlPOju6I0WFZhwfDfotREJ6l2Fn0zZ",
-   "cbUpdated": "2026-11-23T16:33"
+   "cbUpdated": "2026-12-17T17:21"
   },
   {
    "address": "105 King Court",
@@ -565,7 +565,7 @@
    "listedAt": "2026-11-24",
    "mls": "134736",
    "url": "https://www.coldwellbanker.com/nc/nags-head/9309-s-old-oregon-inlet-rd/lid-P00800000HKydRdA6ICtCI4l3Napf4OOOd4UxpXm",
-   "cbUpdated": "2026-12-17T05:06"
+   "cbUpdated": "2026-12-17T16:47"
   },
   {
    "address": "102 Sunset Drive",
