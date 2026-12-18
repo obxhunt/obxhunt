@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-18T20:03:02.149Z",
+ "checkedAt": "2026-12-18T23:03:02.828Z",
  "asOf": "2026-12-18",
  "totals": {
-  "listings": 919,
-  "active": 510,
-  "pending": 119,
+  "listings": 922,
+  "active": 513,
+  "pending": 118,
   "gone": 107
  },
  "onMarketByTown": {
@@ -15,10 +15,10 @@
   "Harbinger": 2,
   "Kitty Hawk": 68,
   "Southern Shores": 31,
-  "Kill Devil Hills": 206,
+  "Kill Devil Hills": 209,
   "Jarvisburg": 39,
   "Nags Head": 123,
-  "Duck": 39,
+  "Duck": 38,
   "Grandy": 45,
   "Wanchese": 4
  },
@@ -27,21 +27,6 @@
  "batchSize": 49,
  "rotationKey": "2026-12-18",
  "sample": [
-  {
-   "address": "13 Mallard Cove Loop",
-   "town": "Southern Shores",
-   "price": 599900,
-   "status": "Pending",
-   "kind": "house",
-   "beds": 3,
-   "baths": 2,
-   "sqft": 1566,
-   "acres": null,
-   "listedAt": "2026-12-01",
-   "mls": "134767",
-   "url": "https://www.coldwellbanker.com/nc/southern-shores/13-mallard-cove-loop/lid-P00800000HLL6v6bPcvfLoGuzdNhuAEPxd53T0ic",
-   "cbUpdated": "2026-12-03T09:32"
-  },
   {
    "address": "143 Charleston Drive",
    "town": "Grandy",
@@ -70,7 +55,7 @@
    "listedAt": "2026-12-02",
    "mls": "134770",
    "url": "https://www.coldwellbanker.com/nc/kitty-hawk/4512-johnston-ln/lid-P00800000HLNI05X1ANvuKEWh9uGDf78PlXwNq6V",
-   "cbUpdated": "2026-12-03T17:14"
+   "cbUpdated": "2026-12-18T20:56"
   },
   {
    "address": "4 Sea Bass Circle",
@@ -340,7 +325,7 @@
    "listedAt": "2026-12-08",
    "mls": "134812",
    "url": "https://www.coldwellbanker.com/nc/duck/117-sea-colony-dr--124/lid-P00800000HLhWqYsSsOQbo9gF11tiIhfpzAZUCuK",
-   "cbUpdated": "2026-12-18T18:31"
+   "cbUpdated": "2026-12-18T21:57"
   },
   {
    "address": "8137 S Old Oregon Inlet Road",
@@ -610,7 +595,7 @@
    "listedAt": "2026-12-17",
    "mls": "134860",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/221-sir-chandler-dr--lot/lid-P00800000HM9asOmcRjI6vEOlpz6UFFJvRipK9Zv",
-   "cbUpdated": "2026-12-18T11:46"
+   "cbUpdated": "2026-12-18T22:58"
   },
   {
    "address": "902 S Virginia Dare Trail",
@@ -700,7 +685,37 @@
    "listedAt": "2026-12-18",
    "mls": "134867",
    "url": "https://www.coldwellbanker.com/nc/southern-shores/301-duck-rd/lid-P00800000HMCiuf43wJnrmTuNMvP6zOCZHl9079U",
-   "cbUpdated": "2026-12-18T18:31"
+   "cbUpdated": "2026-12-18T21:57"
+  },
+  {
+   "address": "119 Seagull Court",
+   "town": "Kill Devil Hills",
+   "price": 305000,
+   "status": "Active",
+   "kind": "house",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1446,
+   "acres": null,
+   "listedAt": "2026-12-18",
+   "mls": "134869",
+   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/119-seagull-ct/lid-P00800000HMDSPoIbm3qLHx1caFeFmvD3AlBGspo",
+   "cbUpdated": "2026-12-18T21:57"
+  },
+  {
+   "address": "1633 N Virginia Dare Trail F-2",
+   "town": "Kill Devil Hills",
+   "price": 485000,
+   "status": "Active",
+   "kind": "condo",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 912,
+   "acres": null,
+   "listedAt": "2026-12-18",
+   "mls": "134872",
+   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1633-n-virginia-dare-trl--f2/lid-P00800000HMDbIiI7baLIDKzOaTQqeH5vgbTbGDB",
+   "cbUpdated": "2026-12-18T21:50"
   },
   {
    "address": "2101 Colington Road",
@@ -745,21 +760,6 @@
    "listedAt": "2026-04-12",
    "mls": "10629444",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/indian-kettle-rd/lid-P00800000H9H4jkMJXzAf7zzFJMLzxAhrfvTVsIO",
-   "cbUpdated": "2026-12-18T10:24"
-  },
-  {
-   "address": "107 Indian Kettle Road",
-   "town": "Jarvisburg",
-   "price": 159900,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 0.92,
-   "listedAt": "2026-06-11",
-   "mls": "10639266",
-   "url": "https://www.coldwellbanker.com/nc/jarvisburg/107-indian-kettle-rd/lid-P00800000HCNs763ztxrElzsInlpPGIzqtmydRC4",
    "cbUpdated": "2026-12-18T10:24"
   }
  ]
