@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-18T14:03:17.455Z",
+ "checkedAt": "2026-12-18T17:02:57.509Z",
  "asOf": "2026-12-18",
  "totals": {
-  "listings": 918,
-  "active": 509,
+  "listings": 919,
+  "active": 510,
   "pending": 120,
   "gone": 107
  },
@@ -14,7 +14,7 @@
   "Powells Point": 20,
   "Harbinger": 2,
   "Kitty Hawk": 68,
-  "Southern Shores": 30,
+  "Southern Shores": 31,
   "Kill Devil Hills": 206,
   "Jarvisburg": 39,
   "Nags Head": 123,
@@ -355,7 +355,7 @@
    "listedAt": "2026-12-08",
    "mls": "134812",
    "url": "https://www.coldwellbanker.com/nc/duck/117-sea-colony-dr--124/lid-P00800000HLhWqYsSsOQbo9gF11tiIhfpzAZUCuK",
-   "cbUpdated": "2026-12-09T17:10"
+   "cbUpdated": "2026-12-18T14:32"
   },
   {
    "address": "8137 S Old Oregon Inlet Road",
@@ -505,7 +505,7 @@
    "listedAt": "2026-12-11",
    "mls": "134837",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/112-jarvis-landing-dr--b/lid-P00800000HLrHp3ewQqqNUg0OO7C3UOWyvKjhkpP",
-   "cbUpdated": "2026-12-18T11:46"
+   "cbUpdated": "2026-12-18T14:33"
   },
   {
    "address": "1407 Wrightsville Boulevard",
@@ -703,6 +703,21 @@
    "cbUpdated": "2026-12-18T01:55"
   },
   {
+   "address": "301 Duck Road",
+   "town": "Southern Shores",
+   "price": 829900,
+   "status": "Active",
+   "kind": "house",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1981,
+   "acres": null,
+   "listedAt": "2026-12-18",
+   "mls": "134867",
+   "url": "https://www.coldwellbanker.com/nc/southern-shores/301-duck-rd/lid-P00800000HMCiuf43wJnrmTuNMvP6zOCZHl9079U",
+   "cbUpdated": "2026-12-18T15:16"
+  },
+  {
    "address": "2101 Colington Road",
    "town": "Kill Devil Hills",
    "price": 160000,
@@ -745,21 +760,6 @@
    "listedAt": "2026-04-12",
    "mls": "10629444",
    "url": "https://www.coldwellbanker.com/nc/jarvisburg/indian-kettle-rd/lid-P00800000H9H4jkMJXzAf7zzFJMLzxAhrfvTVsIO",
-   "cbUpdated": "2026-12-18T10:24"
-  },
-  {
-   "address": "107 Indian Kettle Road",
-   "town": "Jarvisburg",
-   "price": 159900,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 0.92,
-   "listedAt": "2026-06-11",
-   "mls": "10639266",
-   "url": "https://www.coldwellbanker.com/nc/jarvisburg/107-indian-kettle-rd/lid-P00800000HCNs763ztxrElzsInlpPGIzqtmydRC4",
    "cbUpdated": "2026-12-18T10:24"
   }
  ]
