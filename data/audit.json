@@ -1,16 +1,16 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-21T11:03:01.421Z",
+ "checkedAt": "2026-12-21T14:02:53.504Z",
  "asOf": "2026-12-21",
  "totals": {
   "listings": 927,
   "active": 506,
-  "pending": 114,
+  "pending": 113,
   "gone": 116
  },
  "onMarketByTown": {
   "Point Harbor": 4,
-  "Manteo": 47,
+  "Manteo": 46,
   "Powells Point": 19,
   "Harbinger": 2,
   "Kitty Hawk": 68,
