@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-23T20:02:52.778Z",
+ "checkedAt": "2026-12-23T23:02:50.772Z",
  "asOf": "2026-12-23",
  "totals": {
-  "listings": 931,
-  "active": 508,
+  "listings": 932,
+  "active": 509,
   "pending": 105,
   "gone": 117
  },
@@ -15,7 +15,7 @@
   "Harbinger": 2,
   "Kitty Hawk": 66,
   "Southern Shores": 28,
-  "Kill Devil Hills": 205,
+  "Kill Devil Hills": 206,
   "Jarvisburg": 38,
   "Nags Head": 121,
   "Duck": 37,
@@ -430,7 +430,7 @@
    "listedAt": "2026-11-20",
    "mls": "134700",
    "url": "https://www.coldwellbanker.com/nc/manteo/614-croatan-ave/lid-P00800000HKlo1kBzOLWH0dDTPwpUJiv7akmECH1",
-   "cbUpdated": "2026-12-23T19:51"
+   "cbUpdated": "2026-12-23T22:52"
   },
   {
    "address": "1212 Ballast Point Drive 1212",
