@@ -1,10 +1,10 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-23T14:02:52.828Z",
+ "checkedAt": "2026-12-23T17:02:57.951Z",
  "asOf": "2026-12-23",
  "totals": {
-  "listings": 930,
-  "active": 507,
+  "listings": 931,
+  "active": 508,
   "pending": 106,
   "gone": 117
  },
@@ -18,7 +18,7 @@
   "Kill Devil Hills": 205,
   "Jarvisburg": 38,
   "Nags Head": 122,
-  "Duck": 36,
+  "Duck": 37,
   "Grandy": 45,
   "Wanchese": 4
  },
@@ -220,7 +220,7 @@
    "listedAt": "2026-11-18",
    "mls": "134674",
    "url": "https://www.coldwellbanker.com/nc/manteo/716-n-george-howe-st/lid-P00800000HKez4z7W01sgqnJhKfH3c59KikWairA",
-   "cbUpdated": "2026-12-17T16:48"
+   "cbUpdated": "2026-12-23T16:46"
   },
   {
    "address": "800 Cardinal Street",
