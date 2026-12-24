@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-24T20:02:51.557Z",
+ "checkedAt": "2026-12-24T23:02:50.617Z",
  "asOf": "2026-12-24",
  "totals": {
   "listings": 933,
-  "active": 508,
-  "pending": 105,
+  "active": 505,
+  "pending": 107,
   "gone": 119
  },
  "onMarketByTown": {
@@ -17,7 +17,7 @@
   "Southern Shores": 28,
   "Kill Devil Hills": 205,
   "Jarvisburg": 38,
-  "Nags Head": 122,
+  "Nags Head": 121,
   "Duck": 37,
   "Grandy": 45,
   "Wanchese": 4
@@ -27,21 +27,6 @@
  "batchSize": 52,
  "rotationKey": "2026-12-24",
  "sample": [
-  {
-   "address": "143 Charleston Drive",
-   "town": "Grandy",
-   "price": 99500,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 0.46,
-   "listedAt": "2026-12-01",
-   "mls": "134768",
-   "url": "https://www.coldwellbanker.com/nc/grandy/143-charleston-dr/lid-P00800000HLL6py8Duet54e6ii9GrMb4lcOdeLxo",
-   "cbUpdated": "2026-12-23T16:46"
-  },
   {
    "address": "4512 Johnston Lane",
    "town": "Kitty Hawk",
@@ -595,7 +580,7 @@
    "listedAt": "2026-12-17",
    "mls": "134860",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/221-sir-chandler-dr--lot/lid-P00800000HM9asOmcRjI6vEOlpz6UFFJvRipK9Zv",
-   "cbUpdated": "2026-12-24T20:00"
+   "cbUpdated": "2026-12-24T22:59"
   },
   {
    "address": "902 S Virginia Dare Trail",
@@ -806,6 +791,21 @@
    "mls": "134889",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/100-e-landing-dr/lid-P00800000HMPXJL4edZTufo1lPqN973JljW7MfgA",
    "cbUpdated": "2026-12-23T16:46"
+  },
+  {
+   "address": "2040 Newport News Street",
+   "town": "Kill Devil Hills",
+   "price": 379000,
+   "status": "Active",
+   "kind": "house",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 992,
+   "acres": null,
+   "listedAt": "2026-12-22",
+   "mls": "134894",
+   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2040-newport-news-st/lid-P00800000HMQQR39VJgicytQXjEwcKgya3pRg7Tx",
+   "cbUpdated": "2026-12-24T11:33"
   }
  ]
 }
