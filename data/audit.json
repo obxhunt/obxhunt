@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-28T17:03:21.596Z",
+ "checkedAt": "2026-12-28T20:03:02.391Z",
  "asOf": "2026-12-28",
  "totals": {
   "listings": 934,
-  "active": 494,
-  "pending": 111,
+  "active": 493,
+  "pending": 112,
   "gone": 126
  },
  "onMarketByTown": {
@@ -40,7 +40,7 @@
    "listedAt": "2026-06-05",
    "mls": "133069",
    "url": "https://www.coldwellbanker.com/nc/nags-head/5022-s-virginia-dare-trl/lid-P00800000HC5988QezmInh6vfDpjFqBkfz55ZQMY",
-   "cbUpdated": "2026-12-23T16:46"
+   "cbUpdated": "2026-12-28T18:58"
   },
   {
    "address": "6924 S Virginia Dare Trail",
