@@ -1,6 +1,6 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-28T11:03:32.866Z",
+ "checkedAt": "2026-12-28T14:03:17.535Z",
  "asOf": "2026-12-28",
  "totals": {
   "listings": 934,
@@ -505,7 +505,7 @@
    "listedAt": "2026-07-08",
    "mls": "133378",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/706-w-3rd-st/lid-P00800000HDjuSLENCC56DAWwmiSpTMzwk4IXCAd",
-   "cbUpdated": "2026-12-28T03:59"
+   "cbUpdated": "2026-12-28T11:35"
   },
   {
    "address": "1303 Swordfish Way",
