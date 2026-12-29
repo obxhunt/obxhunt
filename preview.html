@@ -422,6 +422,7 @@ label.f,div.f{font-size:1.0625rem;color:var(--ink);font-weight:600}
 #view-map{grid-template-columns:430px 1fr}
 .panel-head{justify-content:space-between;padding:10px 14px}
 .panel-head h2{font-size:1.3rem}
+.panel-head,.ptools,.ffoot{flex:none}
 .ptools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .ptools .btn{flex:1 1 auto;padding:8px 10px}
 #sheetBtn{display:none}
@@ -555,15 +556,15 @@ details.pcard.fold{padding:0;gap:0}
 }
 /* phone: room for the bigger header row of the list */
 @media (max-width:899px){
-  #view-map{grid-template-columns:1fr;--sheet-h:46%}
+  #view-map{grid-template-columns:1fr;--sheet-h:calc(var(--midh,206px) + env(safe-area-inset-bottom,0px))}
+  #panel{height:var(--sheet-h)}
   #sheetBtn{display:inline-flex}
   .panel-head{padding:0 14px 10px}
   #panel.mini{height:84px}#view-map.sheet-mini{--sheet-h:84px}
   #panel.full{height:calc(100% - 8px)}#view-map.sheet-full{--sheet-h:calc(100% - 8px)}
   .mapbtns{right:10px}
-  #view-map.sheet-mini .leaflet-bottomright .leaflet-control-zoom{display:block}
-  .leaflet-control-zoom{display:none}
-  .leaflet-bottomright .leaflet-control-zoom{margin-bottom:138px}
+  .leaflet-bottomleft{bottom:var(--sheet-h);transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
+  .leaflet-bottomleft .leaflet-control-zoom{margin:0 0 12px 10px}
   #drawer{width:100%}
   #keyPanel{top:8px;max-height:calc(100% - 100px)}
   .touring #panel,.touring .searchbar,.touring #keyBtn{display:none}
@@ -1040,7 +1041,8 @@ function filterSummary(){const f=S.f,o=[f.kinds.length===3?"All types":f.kinds.m
 let map, markerLayer, landLayer, roadLayer, townLayer, radiusLayer, schoolLayer, frfMarker, routeLayer, liveLayer, seenLayer;
 const markers=new Map();
 function initMap(){
-  map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:8,maxZoom:18,zoomSnap:0.5,preferCanvas:true,renderer:L.canvas({padding:.4,tolerance:innerWidth<900?14:4}),maxBounds:[[35.70,-76.25],[36.45,-75.30]]}).setView([36.06,-75.73],10.5);
+  map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:8,maxZoom:18,zoomSnap:0.5,preferCanvas:true,renderer:L.canvas({padding:.4,tolerance:innerWidth<900?14:4}),maxBounds:innerWidth<900?[[34.7,-77.4],[37.5,-74.2]]:[[35.70,-76.25],[36.45,-75.30]]}).setView([36.06,-75.73],10.5);
+  L.control.zoom({position:innerWidth<900?"bottomleft":"bottomright"}).addTo(map);
   map.on("moveend zoomend",updateSatLink);map.on("zoomend",()=>setTimeout(tidyTowns,30));setTimeout(tidyTowns,400);updateSatLink();
   map.attributionControl.setPrefix(false).addAttribution(WEB?"Listings: Outer Banks MLS via Coldwell Banker":"Coastline: geo-maps (Natural Earth/OSM) · Pins: US Census geocoder");
   if(WEB){
@@ -1176,6 +1178,8 @@ function setSheet(st){
   $("#sheetHandle").setAttribute("aria-label",st==="full"?"Shrink the list":"Expand the list");
   setTimeout(()=>map&&map.invalidateSize(),280);
 }
+function midH(){const p=$("#panel");return [...p.children].slice(0,3).reduce((t,e)=>t+e.getBoundingClientRect().height,0)||206;}
+function fitSheet(){if(innerWidth<900){const h=midH(),v=$("#view-map"),t=Math.round(h)+"px";if(h>100&&v.style.getPropertyValue("--midh")!==t)v.style.setProperty("--midh",t);}}
 let sheetClickBlock=false;
 function initSheetDrag(){
   const p=$("#panel"),v=$("#view-map");
@@ -1197,7 +1201,7 @@ function initSheetDrag(){
   const up=()=>{
     if(!drag)return;drag=false;p.style.transition="";v.classList.remove("dragging");
     if(!moved){p.style.height="";v.style.removeProperty("--sheet-h");return;}
-    const h=p.getBoundingClientRect().height,H=v.clientHeight,pts={mini:64,mid:H*0.46,full:H*0.88};
+    const h=p.getBoundingClientRect().height,H=v.clientHeight,pts={mini:64,mid:midH(),full:H*0.88};
     let st;
     if(vel>0.5)st=h>pts.mid+20?"mid":"mini";
     else if(vel<-0.5)st=h<pts.mid-20?"mid":"full";
@@ -1408,7 +1412,7 @@ function changed(refit){saveFilters();S.shown=40;render();
   if(refit!==false&&map){clearTimeout(fitT);fitT=setTimeout(fitResults,250);}}
 function render(){
   compute(); buildControls(); chipsOverlay(); renderList();
-  if(map){updateMarkers();drawRadius();drawRoute();
+  if(map){updateMarkers();drawRadius();drawRoute();fitSheet();
     // School pins show while a school-distance filter is set.
     const sch=SHOW_SCHOOL_FILTER&&(S.f.elem<15||S.f.high<25);if(sch!==!!S.schools){S.schools=sch;if(sch)schoolLayer.addTo(map);else map.removeLayer(schoolLayer);}}
   if(LV.on)liveUi();
