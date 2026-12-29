@@ -592,7 +592,7 @@ details.pcard.fold{padding:0;gap:0}
 .scardx h2,.scardx h3{margin:0;font-family:var(--f-ui);font-size:1.125rem;font-weight:700}.scardx h3{font-size:1.0625rem;margin-top:4px}
 .scardx .hint{margin:0;font-size:.94rem}
 .shero{margin:0;font-size:1.125rem;font-weight:600}.shero b{font-size:3.3rem;line-height:1;font-weight:700;margin-right:6px}
-.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:8px}
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.4rem,100%),1fr));gap:8px}
 .stile{background:var(--panel-2);border-radius:10px;padding:8px 12px;display:grid;align-content:start;min-width:0}
 .stile span{font-size:1rem}.stile b{font-size:1.5rem;line-height:1.25}.stile small{font-size:.94rem;color:var(--muted)}
 .sbars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:fit-content(46%) 1fr auto;gap:7px 10px}
@@ -607,7 +607,7 @@ details.pcard.fold{padding:0;gap:0}
   .bar{padding-block:4px}.tabs{border-radius:12px}.tabs button{min-height:44px;flex:1 1 auto;white-space:nowrap;font-size:min(1.0625rem,5.1vw);padding:4px 6px}
   .btn,.btn.sm,.seg button,.basemap button{min-height:44px;padding-block:6px}.btn.big{min-height:48px}
   select,input[type=text],input[type=number],input[type=url],input[type=email]{min-height:46px}
-  .panel-head{padding:0 12px 8px}.ptools{padding:8px 12px;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+  .panel-head{padding:0 12px 8px}.ptools{padding:8px 12px;gap:8px;display:grid;grid-template-columns:5fr 7fr}.ptools .btn{padding-inline:6px}
   #panel:not(.full) .ptools .lst{display:none}
   #tourBtn{min-height:44px;order:2}#filterBtn{order:1}.ptools .lst{order:3}
   .wd{display:none}
@@ -2488,7 +2488,7 @@ function renderWho(){const u=S.user;$("#whoName").textContent=u?u.name:"Choose y
 /* ---------- navigation ---------- */
 function go(v){
   S.view=v;["map","lists","stats","users"].forEach(x=>{$("#view-"+x).hidden=x!==v;$("#tab-"+x).setAttribute("aria-selected",x===v?"true":"false");});
-  if(v==="lists")renderLists();if(v==="users")renderUsers();if(v==="stats"){renderStats();$("#view-stats .page").scrollTop=S.statTop||0;S.statTop=0;}if(v==="map"&&map)setTimeout(()=>map.invalidateSize(),0);
+  if(v==="lists")renderLists();if(v==="users")renderUsers();if(v==="stats"){renderStats();$("#view-stats .page").scrollTop=S.statTop||0;S.statTop=0;}if(v==="map"&&map)setTimeout(()=>{fitSheet();map.invalidateSize();},0);
 }
 
 /* ---------- stats: every home tracked so far, worked out from the listings on the page ---------- */
