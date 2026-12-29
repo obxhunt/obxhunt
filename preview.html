@@ -464,7 +464,10 @@ input[type=range]{height:44px;min-width:0}
 
 /* map */
 .mapbtns .btn{background:var(--panel);min-height:50px}
-.mapbtns .live{background:#1a56b8;border-color:#1a56b8;color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mapbtns .btn.live{width:52px;height:52px;padding:0;border-radius:14px;color:#1a6fe0;background:var(--panel)}
+.mapbtns .live[aria-pressed="true"] path,.arr path{fill:currentColor}.arr{color:#1a6fe0}.arr svg{vertical-align:-3px}
+.mapbtns .live.finding svg{animation:finding 1s ease-in-out infinite alternate}@keyframes finding{to{opacity:.3}}
 .leaflet-control-zoom a{width:48px!important;height:48px!important;line-height:46px!important;font-size:1.7rem!important}
 .town-label{font-size:.95rem}
 .frf-pin b{font-size:.9rem}
@@ -547,7 +550,7 @@ details.pcard.fold{padding:0;gap:0}
 #exportBody,#msgModal .dbody{display:grid;gap:12px;padding:16px}
 #msgBody ol{padding-left:24px;margin:8px 0;display:grid;gap:8px}#msgBody p{margin:0 0 8px}
 #toast{font-size:1.0625rem;border-radius:14px;padding:13px 20px;text-align:center;width:max-content;box-sizing:border-box}
-.loan-grid .row2{gap:12px;align-items:end}
+.loan-grid .row2{gap:12px;align-items:start}
 @media (max-width:640px){
   .modal:has(.dialog.small){padding:14px;place-items:center}
   .dialog.small{height:auto;max-height:100%;border-radius:16px;border:1px solid var(--line)}
@@ -560,7 +563,7 @@ details.pcard.fold{padding:0;gap:0}
   #panel{height:var(--sheet-h)}
   #sheetBtn{display:inline-flex}
   .panel-head{padding:0 14px 10px}
-  #panel.mini{height:84px}#view-map.sheet-mini{--sheet-h:84px}
+  #panel.mini{height:var(--sheet-h)}#view-map.sheet-mini{--sheet-h:calc(74px + env(safe-area-inset-bottom,0px))}
   #panel.full{height:calc(100% - 8px)}#view-map.sheet-full{--sheet-h:calc(100% - 8px)}
   .mapbtns{right:10px;bottom:calc(var(--sheet-h) + 40px)}
   .leaflet-container .leaflet-control-attribution{font-size:10px!important;line-height:14px;max-width:100vw;box-sizing:border-box;padding:0 6px;background:rgba(255,255,255,.82)!important;color:#23303f!important}
@@ -801,7 +804,7 @@ details.pcard.fold{padding:0;gap:0}
           </ul>
         </div>
         <div class="mapbtns">
-          <button class="btn live" id="liveBtn" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M21 3 3 10.5l7.5 3L13.500 21z" fill="currentColor"/></svg><span id="liveTxt">Show where I am</span></button>
+          <button class="btn live" id="liveBtn" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="liveTxt" class="sr">Show where I am</span></button>
           <button class="btn" id="keyBtn" type="button" aria-expanded="false" aria-controls="keyPanel">Map options</button>
         </div>
       </div>
@@ -835,7 +838,7 @@ details.pcard.fold{padding:0;gap:0}
             <li><b>Keep a home:</b> open it and tap <b>Save</b>. It goes under your name in <b>Saved homes</b>.</li>
             <li><b>Share a favorite:</b> tap <b>☆ Family favorite</b> to put a home on the list everyone shares.</li>
             <li><b>Mark a home as seen:</b> open it and tap <b>Mark as seen</b>. It gets a check mark on the map.</li>
-            <li><b>Drive around:</b> tap <b>Show where I am</b>. The blue dot moves with you and the closest home shows at the top.</li>
+            <li><b>Drive around:</b> tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map. The blue dot moves with you and the closest home shows at the top.</li>
             <li><b>Get directions:</b> open a home and tap <b>Directions</b>.</li>
             <li><b>Tour homes by car:</b> choose <b>Filters</b>, then tap <b>Drive these homes</b>. It starts from where you are, or you can pick the south or north end. Tap <b>Go</b> for directions, come back, and tap <b>Seen it, next home</b>.</li>
             <li><b>See prices by town:</b> tap <b>Stats</b>. It counts every home this site has tracked.</li>
@@ -1623,7 +1626,7 @@ function wireTour(box){box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=
 /* The big card: which home is next, and one button to drive there. */
 function tourCard(){
   const c=$("#tourCard"),t=S.tour;document.getElementById("view-map").classList.toggle("touring",!!(t&&t.drive));
-  $("#tourBtn").textContent=t?(tourCur()?`Back to your tour (stop ${routeStop(tourCur())} of ${t.ids.length})`:"Back to your tour"):"Drive these homes";
+  $("#tourBtn").textContent=t?(tourCur()?`Back to stop ${routeStop(tourCur())} of ${t.ids.length}`:"Back to your tour"):"Drive these homes";
   if(map){if(t&&t.drive)map.removeLayer(markerLayer);else if(!map.hasLayer(markerLayer))markerLayer.addTo(map);}
   if(!t||!t.drive){c.hidden=true;c.innerHTML="";t&&(t.key=null);TC.key=null;return;}
   const id=tourCur(),l=id&&derive(S.listings.get(id)),left=t.ids.filter(x=>!t.done[x]).length;
@@ -1683,8 +1686,8 @@ function liveStop(){
 }
 function liveFail(e){
   if(e&&e.code===1){liveStop();message("Location is turned off",/iPhone|iPad|iPod/.test(navigator.userAgent)
-      ?`<p>To see yourself on the map:</p><ol><li>Open the <b>Settings</b> app.</li><li>Tap <b>Privacy &amp; Security</b>, then <b>Location Services</b>. Make sure it is on.</li><li>Tap <b>Safari Websites</b> and choose <b>While Using the App</b>.</li><li>Come back here and tap <b>Show where I am</b>. Tap <b>Allow</b> if it asks.</li></ol>`
-      :`<p>Your browser didn't share your location. Open the site settings next to the web address, turn on <b>Location</b>, then tap <b>Show where I am</b> again.</p>`);return;}
+      ?`<p>To see yourself on the map:</p><ol><li>Open the <b>Settings</b> app.</li><li>Tap <b>Privacy &amp; Security</b>, then <b>Location Services</b>. Make sure it is on.</li><li>Tap <b>Safari Websites</b> and choose <b>While Using the App</b>.</li><li>Come back here and tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map. Tap <b>Allow</b> if it asks.</li></ol>`
+      :`<p>Your browser didn't share your location. Open the site settings next to the web address, turn on <b>Location</b>, then tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map again.</p>`);return;}
   if(!LV.pos)liveUi("Can't find you yet. It works best outdoors or in the car.");
 }
 function liveMove(p){
@@ -1711,7 +1714,7 @@ function liveCenter(zoomIn){
 /* The closest home that fits the filters, shown over the map. */
 function liveUi(msg){
   const b=$("#liveBtn"),card=$("#liveCard");
-  b.setAttribute("aria-pressed",String(LV.on&&LV.follow));$("#liveTxt").textContent=!LV.on?"Show where I am":!LV.pos?"Finding you…":LV.follow?"Following you":"Back to me";
+  b.setAttribute("aria-pressed",String(LV.on&&LV.follow));b.classList.toggle("finding",LV.on&&!LV.pos);$("#liveTxt").textContent=!LV.on?"Show where I am":!LV.pos?"Finding you…":LV.follow?"Following you":"Back to me";
   document.getElementById("view-map").classList.toggle("live",LV.on);
   tourCard();
   if(!LV.on||(LV.pos&&S.tour&&S.tour.drive)){card.hidden=true;card.innerHTML="";LV.cardKey=null;return;}
@@ -1815,7 +1818,7 @@ function renderDrawer(){
        ${stop&&tourCur()!==l.id?`<button class="btn big one" type="button" id="dNext">Make this the next stop</button>`:""}
        ${APPLE_FIRST?dirBtn("Apple Maps",dl.apple,1)+dirBtn("Google Maps",dl.google):dirBtn("Google Maps",dl.google,1)+dirBtn("Apple Maps",dl.apple)}
        <a class="btn big" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}" aria-label="See it on Zillow">Zillow</a>
-       <button class="btn big" type="button" id="dLoan">Monthly payment</button>
+       <button class="btn big${S.assets?"":" one"}" type="button" id="dLoan">Monthly payment</button>
        ${S.assets?`<label class="btn big" for="dPhotoIn">Add a photo</label><input type="file" id="dPhotoIn" accept="image/*" multiple hidden>`:""}
      </div>
      ${mine?`<div class="sec"><h3>${esc(S.user.name)}'s note</h3><textarea id="dMyNote" rows="3" aria-label="Your note on this home" placeholder="Why you like it, questions to ask…">${esc(draft.my!=null?draft.my:mine.note||"")}</textarea><div style="margin-top:8px"><button class="btn" type="button" id="dSaveNote">Save my note</button></div>${mine.loan?`<p class="hint">Saved payment: ${esc(loanSummary(mine.loan))}</p>`:""}</div>`:""}
@@ -2532,10 +2535,10 @@ function renderStats(){
   box.innerHTML=`<div><h1>Stats</h1><p class="lede">Every home this site has tracked since Oct 19, 2026. Checked ${esc(checkedLabel(SNAP))}.</p></div>
    <div class="seg" role="group" aria-label="Kind of home">${STAT_KINDS.map(([k,n])=>`<button type="button" data-stat="${k}" aria-pressed="${k===kind}">${n}</button>`).join("")}</div>
    ${!x.all.length?`<p class="hint">None tracked yet.</p>`:`
-   <section class="scardx"><p class="shero"><b>${int(x.all.length)}</b> ${x.all.length===1?one:many} tracked</p>
+   <section class="scardx"><p class="shero"><b>${int(x.all.length)}</b> ${kind==="all"?"homes and lots":x.all.length===1?one:many} tracked</p>
      ${tiles([tile("For sale now",int(x.sale.length)),tile("Under contract",int(x.pend.length)),tile("Sold",int(x.sold.length)),tile("Off the market",int(x.gone.length))])}
      <p class="hint">Off the market means the listing went away. Some of those sold, some were withdrawn.</p></section>
-   ${x.sale.length?card("For sale now",tiles([kind!=="all"&&tile("Typical asking price",money(x.price)),kind!=="lot"&&x.ppsf!=null&&tile("Price per sq ft",money(x.ppsf)),x.days!=null&&tile("Days for sale",int(x.days)),x.cutShare!=null&&tile("Cut the price",pct(x.cutShare),x.cuts.length?`typical last cut ${money(x.cutSize)}`:"")]),`Typical means the middle one: half are higher, half are lower.${x.cuts.length?" Price cuts also count homes under contract.":""}`):""}
+   ${x.sale.length?card("For sale now",tiles([kind!=="all"&&tile("Typical asking price",money(x.price)),kind!=="lot"&&x.ppsf!=null&&tile("Price per sq ft",money(x.ppsf)),x.days!=null&&tile("Days for sale",int(x.days)),x.cutShare!=null&&tile("Cut the price",pct(x.cutShare),kind!=="all"&&x.cuts.length?`typical last cut ${money(x.cutSize)}`:""),kind==="all"&&x.cuts.length&&tile("Typical last cut",money(x.cutSize))]),`Typical means the middle one: half are higher, half are lower.${x.cuts.length?" Price cuts also count homes under contract.":""}`):""}
    ${kind==="all"?card("Typical asking price by kind",bars(x.kinds.filter(k=>k.n).map(k=>({name:k.name,sub:int(k.n)+" for sale",v:k.mid})),kmoney)):priceTowns.length?card("Typical asking price by town",bars(priceTowns.map(t=>({name:t.name,sub:int(t.n)+" for sale",v:t.mid})),kmoney),few?`Leaves out ${few} town${few===1?"":"s"} with only one or two for sale.`:""):""}
    ${x.sale.length?card(`How many ${many} at each price`,bars(x.bands.map(b=>({name:b.name,v:b.n})),int),"For sale now."):""}
    ${kind==="all"?card("Homes for sale by town",bars(x.towns.filter(t=>t.n).sort((a,b)=>b.n-a.n).map(t=>({name:t.name,v:t.n})),int)):""}
