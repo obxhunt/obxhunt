@@ -2727,7 +2727,7 @@ function showLocalBanner(){
   const lede=document.querySelector("#view-users .lede");if(lede)lede.textContent+=WEB?" Saves are kept on this device; share your list from the Lists tab.":" Because you aren't signed in to Claude, your saves are kept on this device only.";
 }
 async function boot(){
-  applySize();wire();initMap();S.tour=keep.get("obx.tour",null);if(S.tour&&!Array.isArray(S.tour.ids))S.tour=null;
+  applySize();wire();initMap();S.tour=keep.get("obx.tour",null);if(S.tour&&!Array.isArray(S.tour.ids))S.tour=null;if(S.tour&&S.tour.sig)S.tour.sig=filterSig();
   {const rm=(location.hash||"").match(/(?:^#|&)tour=([a-z0-9.-]+)/i);if(rm){S.pendingTour=rm[1].split(".").filter(Boolean);history.replaceState(null,"",location.pathname+location.search);}}
   render();
   const h=(location.hash||"").replace("#","");const lm=h.match(/(?:^|&)l=([^&]+)/);
