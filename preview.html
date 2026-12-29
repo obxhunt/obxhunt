@@ -562,9 +562,11 @@ details.pcard.fold{padding:0;gap:0}
   .panel-head{padding:0 14px 10px}
   #panel.mini{height:84px}#view-map.sheet-mini{--sheet-h:84px}
   #panel.full{height:calc(100% - 8px)}#view-map.sheet-full{--sheet-h:calc(100% - 8px)}
-  .mapbtns{right:10px}
+  .mapbtns{right:10px;bottom:calc(var(--sheet-h) + 40px)}
+  .leaflet-container .leaflet-control-attribution{font-size:10px;line-height:14px;max-width:100vw;box-sizing:border-box;padding:0 6px;background:rgba(255,255,255,.82)!important;color:#23303f!important}
+  .leaflet-control-attribution a{color:inherit!important}
   .leaflet-bottom.leaflet-left,.leaflet-bottom.leaflet-right{bottom:var(--sheet-h);transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
-  .leaflet-bottom.leaflet-left .leaflet-control-zoom{margin:0 0 26px 10px}
+  .leaflet-bottom.leaflet-left .leaflet-control-zoom{margin:0 0 40px 10px}
   .touring .leaflet-bottom.leaflet-left{bottom:auto;top:10px}
   .touring .leaflet-bottom.leaflet-right{bottom:calc(var(--tourh,0px) + 12px + env(safe-area-inset-bottom,0px))}
   #drawer{width:100%}

@@ -12,8 +12,9 @@ const SETS={
  b:[[c("#sheetBtn"),c("#list .item")],[c("#sheetBtn"),c("#list .item"),go("#drawer .dbody",640)],[c("#sheetBtn"),c("#list .item"),go("#drawer .dbody",99999)],[c("#sheetBtn"),c("#list .item"),c("#dLoan")]],
  c:[[...town("Kitty Hawk"),c("#tourBtn")],[at(36.075,-75.712),...town("Kitty Hawk"),c("#tourBtn"),c("#tourGo"),()=>wait(1500)],[at(36.075,-75.712),...town("Kitty Hawk"),c("#tourBtn"),c("#tourGo"),()=>wait(800),c('#tourCard [data-t="seen"]'),c('#tourCard [data-t="list"]'),()=>wait(500)],[at(36.075,-75.712,{speed:10,heading:60}),c("#liveBtn"),()=>wait(1500)]],
  d:[[c("#tab-lists")],[c("#tab-users")],[...town("Duck"),c("#exportBtn")],[c("#list .heart")]],
+ p:[[],[c('#sheetBtn')],[...town('Kitty Hawk'),c('#tourBtn'),c('#tourGo'),()=>wait(1200)],[c('#sheetBtn'),c('#list .item')]],
  e:[[c("#tab-lists"),async f=>f.contentDocument.querySelectorAll("#listPeople .chip")[1].click(),go("#view-lists .page",260)],[c("#tab-users"),go("#view-users .page",560)],[c("#sheetBtn"),c("#list .item"),c("#dSeen"),c("#dClose"),()=>wait(800)],[at(36.06,-76.6),c("#liveBtn"),()=>wait(900)]]};
-(async()=>{await wait(2500);for(const st of SETS[q.get("s")||"a"].slice(0,+(q.get("n")||4))){const f=document.createElement("iframe");f.style.cssText=`border:0;width:${W}px;height:${H}px;background:#fff;flex:none`;f.src=page+"?r="+Math.random();document.body.appendChild(f);
+(async()=>{await wait(6500);for(const st of SETS[q.get("s")||"a"].slice(0,+(q.get("n")||4))){const f=document.createElement("iframe");f.style.cssText=`border:0;width:${W}px;height:${H}px;background:#fff;flex:none`;f.src=page+"?r="+Math.random();document.body.appendChild(f);
   await new Promise(r=>f.onload=r);await wait(700);if(Z){f.contentWindow.localStorage.setItem("obx.size",Z);f.contentDocument.documentElement.style.fontSize=16*Z+"px";}
   f.contentWindow.sessionStorage.clear();
   try{for(const s of st)await s(f);}catch(e){document.title="ERR "+e.message;}
