@@ -1398,7 +1398,7 @@ function renderList(){
       ${sv.length?`<span class="savers">${sv.map(p=>`<span class="dot" style="background:${colorFor(p.name)}" aria-hidden="true">${initial(p.name)}</span>`).join("")}<span class="m">Saved by ${esc(sv.map(p=>p.name).join(", "))}</span></span>`:""}
       <div class="ibtns"><button class="btn heart" type="button" aria-pressed="${mine}">${mine?"♥ Saved":"♡ Save"}</button>
       <button class="btn fav" type="button" aria-pressed="${isFav(l.id)}">${isFav(l.id)?"★ Family favorite":"☆ Family favorite"}</button>
-      <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_DEVICE?dl.apple:dl.google)}">Directions</a>
+      <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_FIRST?dl.apple:dl.google)}">Directions</a>
       <a class="btn photolink" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}" aria-label="See ${esc(l.address)} on Zillow">Zillow</a></div></div>`;
     {const c=li.querySelector(".car.mini");if(c)initCarousel(c,l,{ahead:1,lazy:true,onEmpty:()=>c.remove()});}
     li.querySelector(".heart").onclick=e=>{e.stopPropagation();toggleSave(l.id);};
@@ -1580,11 +1580,11 @@ function tourCard(){
   const far=l&&LV.pos?distTxt(l):"",key=[id,far,near&&near.id+distTxt(near.l),l&&l.price,l&&l.status,l&&isMine(id),l&&isFav(id),tourStale(),t.hist.length,left].join("|");
   c.hidden=false;if(key===TC.key)return;TC.key=key;setTimeout(()=>document.getElementById("view-map").style.setProperty("--tourh",Math.round(c.getBoundingClientRect().height)+"px"),0);
   if(!l){c.innerHTML=`<div><b class="tbig">You've finished the tour</b><br>${t.ids.filter(x=>t.done[x]==="seen").length} seen, ${t.ids.filter(x=>t.done[x]==="skip").length} skipped.</div>${staleBox()}<div class="trow"><button class="btn" type="button" data-t="undo">Go back one</button><button class="btn" type="button" data-t="over">Start over</button></div><button class="btn big" type="button" data-t="list">See all stops</button>`;wireTour(c);return;}
-  const n=routeStop(id),ph=listingPhoto(l,0),go=APPLE_DEVICE?placeLink(l,n):dirLinks(l).google;
+  const n=routeStop(id),ph=listingPhoto(l,0),go=APPLE_FIRST?placeLink(l,n):dirLinks(l).google;
   c.innerHTML=`${staleBox()}<button type="button" class="lnear" data-t="open" aria-label="Open stop ${n}, ${esc(l.address)}">
       <span class="tph">${ph?`<img alt="" referrerpolicy="no-referrer" src="${esc(ph)}" onerror="this.remove()">`:""}<span class="kstop">${n}</span></span>
       <span><span class="hint">Next home · stop ${n} of ${t.ids.length}</span><b>${esc(l.address)}</b><span>${money(l.price)} · ${esc(factLine(l))}</span><span>${far?`<b class="far">${far} away</b>`:esc(l.area)}${l.status!=="Active"?` · ${esc(statusName(l.status))}`:""}</span></span></button>
-    <a class="btn big go" target="_blank" rel="noopener" href="${esc(go)}">Go in ${APPLE_DEVICE?"Apple":"Google"} Maps</a>
+    <a class="btn big go" target="_blank" rel="noopener" href="${esc(go)}">Go in ${APPLE_FIRST?"Apple":"Google"} Maps</a>
     <div class="trow"><button class="btn ink" type="button" data-t="seen">Seen it, next home</button><button class="btn" type="button" data-t="skip">Skip</button></div>
     ${near?`<button class="btn big nearer" type="button" data-near="${esc(near.id)}">Closer to you: stop ${routeStop(near.id)}, ${distTxt(near.l)}</button>`:""}
     <div class="trow"><button class="btn heart" type="button" data-t="save" aria-pressed="${isMine(id)}">${isMine(id)?"♥ Saved":"♡ Save"}</button><button class="btn" type="button" data-t="fav" aria-pressed="${isFav(id)}">${isFav(id)?"★ Family favorite":"☆ Family favorite"}</button>${t.hist.length?`<button class="btn" type="button" data-t="undo">Go back one</button>`:""}<button class="btn" type="button" data-t="list">All stops</button></div>`;
@@ -1603,7 +1603,7 @@ function drawRoute(){
     <button class="btn big" type="button" data-t="share" style="margin-top:8px">Send this tour to another phone</button>
     <button class="btn big" type="button" data-t="again" style="margin-top:8px">Start again from where I am</button>
     ${legs.map(g=>{const u=routeLinks(g.map(x=>x.l));return `<div class="leg"><h3>Stops ${g[0].n} to ${g[g.length-1].n}</h3><ol>${g.map(({n,id,l})=>`<li><button type="button" class="stopbtn${t.done[id]?" done":""}" data-id="${esc(l.id)}"><span class="kstop${id===cur?" cur":""}">${n}</span><span><b>${esc(l.address)}</b><br><span class="hint">${t.done[id]?(t.done[id]==="seen"?"✓ Seen · ":"Skipped · "):""}${esc(l.area)} · ${money(l.price)}</span></span></button></li>`).join("")}</ol>
-      <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_DEVICE?u.apple:u.google)}">All of stops ${g[0].n} to ${g[g.length-1].n} in ${APPLE_DEVICE?"Apple":"Google"} Maps</a></div>`;}).join("")}
+      <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_FIRST?u.apple:u.google)}">All of stops ${g[0].n} to ${g[g.length-1].n} in ${APPLE_FIRST?"Apple":"Google"} Maps</a></div>`;}).join("")}
     <button class="btn" type="button" data-t="end">Remove this tour</button></div></details>`;
   box.querySelector("details").addEventListener("toggle",e=>{S.routeOpen=e.target.open;});
   box.querySelectorAll(".stopbtn").forEach(b=>b.onclick=()=>select(b.dataset.id,true));wireTour(box);
@@ -1694,15 +1694,15 @@ function dirLinks(l){const d=mq(dirDest(l));
   return {google:`https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=driving`,apple:`https://maps.apple.com/directions?destination=${d}&mode=driving`};}
 /* One stop with its number from the list as the name Apple Maps shows ("#5 123 Main St"). Directions is one tap from there. */
 function placeLink(l,n){return `https://maps.apple.com/place?${byPin(l)?"coordinate":"address"}=${encodeURIComponent(dirDest(l))}&name=${encodeURIComponent(`#${n} ${l.address}`)}`;}
-const APPLE_DEVICE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+const APPLE_FIRST=!/Android/.test(navigator.userAgent); // Drew: Apple Maps is the default. Only Android phones, which have no Apple Maps app, get Google first
 function linksFor(l){
   const full=`${l.address}, ${l.town}, NC ${l.zip||""}`.trim();
   const q=encodeURIComponent(full);
   const z=(l.address.replace(/\s+Unit\s+/i," UNIT ").replace(/#/g,"")+" "+l.town+" NC "+(l.zip||"")).replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-");
   const d=dirLinks(l);
-  const out=[["Google Maps directions",d.google],
+  const out=[["Apple Maps directions",d.apple],
     ["Zillow photos",`https://www.zillow.com/homes/${z}_rb/`],
-    ["Apple Maps directions",d.apple],
+    ["Google Maps directions",d.google],
     ["Redfin",`https://www.google.com/search?q=${encodeURIComponent(full+" site:redfin.com")}`],
     ["Realtor.com",`https://www.google.com/search?q=${encodeURIComponent(full+" site:realtor.com")}`],
     ["Google",`https://www.google.com/search?q=${encodeURIComponent(full+" for sale")}`]];
@@ -1761,7 +1761,7 @@ function renderDrawer(){
      ${visitOf(l.id)?`<p class="vline" style="margin:-8px 0 0">${esc(visitLabel(l.id))}</p>`:""}
      <div class="actions">
        ${stop&&tourCur()!==l.id?`<button class="btn big" type="button" id="dNext">Make this the next stop</button>`:""}
-       ${APPLE_DEVICE?dirBtn("Apple Maps",dl.apple,1)+dirBtn("Google Maps",dl.google):dirBtn("Google Maps",dl.google,1)+dirBtn("Apple Maps",dl.apple)}
+       ${APPLE_FIRST?dirBtn("Apple Maps",dl.apple,1)+dirBtn("Google Maps",dl.google):dirBtn("Google Maps",dl.google,1)+dirBtn("Apple Maps",dl.apple)}
        <a class="btn big" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}">See it on Zillow</a>
        <button class="btn big" type="button" id="dLoan">Monthly payment</button>
        ${S.assets?`<label class="btn big" for="dPhotoIn">Add your own photo</label><input type="file" id="dPhotoIn" accept="image/*" multiple hidden>`:""}
@@ -2109,7 +2109,7 @@ async function exportExcel(pid,who){
     ["Price","price",12,"$#,##0"],...(pid==="__filter"?[]:[["Price when saved","savedP",14,"$#,##0"],["Change since saved","chg",14,"+$#,##0;-$#,##0;$0"]]),["Previous list price","prevPrice",14,"$#,##0"],["Sold price","soldPrice",12,"$#,##0"],
     ["Beds","beds",6],["Baths","baths",6],["Sq ft","sqft",8,"#,##0"],["Acres","acres",7],["$ per sq ft","ppsf",10,"$#,##0"],
     ["Seen in person","visited",26],["Days on market","dom",9],["Listed","listed",11],["Drive to FRF (min)","commute",10],["Miles to FRF","frfMi",9],["MLS #","mls",9],
-    ...(pid==="__top"||pid==="__filter"||pid==="__fav"?[["Saved by","savedBy",22]]:[]),...(pid==="__filter"?[]:[["Saved on","saved",11]]),["Note"+(pid==="__top"||pid==="__filter"?"s":""),"note",40],...(pid==="__filter"?[]:[["Loan scenario","loan",40]]),["Latitude","lat",10],["Longitude","lng",11],["Listing page","url",16],["Zillow","zillow",12],["Google Maps directions","gdir",14],["Apple Maps directions","adir",14]];
+    ...(pid==="__top"||pid==="__filter"||pid==="__fav"?[["Saved by","savedBy",22]]:[]),...(pid==="__filter"?[]:[["Saved on","saved",11]]),["Note"+(pid==="__top"||pid==="__filter"?"s":""),"note",40],...(pid==="__filter"?[]:[["Loan scenario","loan",40]]),["Latitude","lat",10],["Longitude","lng",11],["Listing page","url",16],["Zillow","zillow",12],["Apple Maps directions","adir",14],["Google Maps directions","gdir",14]];
   const aoa=[cols.map(c=>c[0])].concat(rows.map(r=>cols.map(c=>{const v=r[c[1]];return v==null?"":v;})));
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   rows.forEach((r,i)=>cols.forEach((c,j)=>{const ref=XLSX.utils.encode_cell({r:i+1,c:j});const cell=ws[ref];if(!cell)return;
