@@ -536,7 +536,7 @@ details.fold[open]>summary::after{content:"–"}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .scard .p{font-family:var(--f-ui);font-size:1.45rem}.scard .a{font-size:1.125rem}.scard .m,.scard .chg,.scard .loan{font-size:1rem}
 .scard .row{gap:8px;margin-top:4px}.scard .row .btn{flex:1 1 auto}
-.scard .sphoto{height:180px}
+.scard .sphoto{height:180px;max-width:none}
 .people{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
 .pcard{font-size:1.0625rem;border-width:1.5px}.pcard b{font-size:1.25rem}.pcard small{font-size:1rem}
 details.pcard.fold{padding:0;gap:0}
@@ -563,8 +563,10 @@ details.pcard.fold{padding:0;gap:0}
   #panel.mini{height:84px}#view-map.sheet-mini{--sheet-h:84px}
   #panel.full{height:calc(100% - 8px)}#view-map.sheet-full{--sheet-h:calc(100% - 8px)}
   .mapbtns{right:10px}
-  .leaflet-bottomleft{bottom:var(--sheet-h);transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
-  .leaflet-bottomleft .leaflet-control-zoom{margin:0 0 12px 10px}
+  .leaflet-bottom.leaflet-left,.leaflet-bottom.leaflet-right{bottom:var(--sheet-h);transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
+  .leaflet-bottom.leaflet-left .leaflet-control-zoom{margin:0 0 26px 10px}
+  .touring .leaflet-bottom.leaflet-left{bottom:auto;top:10px}
+  .touring .leaflet-bottom.leaflet-right{bottom:calc(var(--tourh,0px) + 12px + env(safe-area-inset-bottom,0px))}
   #drawer{width:100%}
   #keyPanel{top:8px;max-height:calc(100% - 100px)}
   .touring #panel,.touring .searchbar,.touring #keyBtn{display:none}
@@ -1551,7 +1553,7 @@ function tourCard(){
   let near=null;
   if(l&&LV.pos&&inArea(LV.pos)){const d=hav(LV.pos,l);for(const x of t.ids){if(x===id||t.done[x])continue;const y=S.listings.get(x);if(!y)continue;const e=hav(LV.pos,y);if(d>0.5&&e<d*0.5&&(!near||e<near.d))near={id:x,d:e,l:y};}}
   const far=l&&LV.pos?distTxt(l):"",key=[id,far,near&&near.id+distTxt(near.l),l&&l.price,l&&l.status,l&&isMine(id),l&&isFav(id),tourStale(),t.hist.length,left].join("|");
-  c.hidden=false;if(key===TC.key)return;TC.key=key;
+  c.hidden=false;if(key===TC.key)return;TC.key=key;setTimeout(()=>document.getElementById("view-map").style.setProperty("--tourh",Math.round(c.getBoundingClientRect().height)+"px"),0);
   if(!l){c.innerHTML=`<div><b class="tbig">You've finished the tour</b><br>${t.ids.filter(x=>t.done[x]==="seen").length} seen, ${t.ids.filter(x=>t.done[x]==="skip").length} skipped.</div>${staleBox()}<div class="trow"><button class="btn" type="button" data-t="undo">Go back one</button><button class="btn" type="button" data-t="over">Start over</button></div><button class="btn big" type="button" data-t="list">See all stops</button>`;wireTour(c);return;}
   const n=routeStop(id),ph=listingPhoto(l,0),go=APPLE_DEVICE?placeLink(l,n):dirLinks(l).google;
   c.innerHTML=`${staleBox()}<button type="button" class="lnear" data-t="open" aria-label="Open stop ${n}, ${esc(l.address)}">
@@ -2678,7 +2680,7 @@ function subscribe(){
   const db=S.db;S.unsubs=S.unsubs||[];const keep=u=>{S.unsubs.push(u);return u;};
   const onErr=e=>{console.warn(e);};
   let fromSets=new Map(),fromDocs=new Map(),gotSets=false,gotDocs=false;
-  const rebuild=()=>{if(!gotSets||(!gotDocs&&!db.github))return;const m=new Map(fromDocs);for(const [k,v] of fromSets)m.set(k,v);S.listings=m;const firstLoad=!S.dbReady;S.dbReady=true;render();if(S.pendingTour){const t=S.pendingTour;S.pendingTour=null;openTourLink(t);}else if(firstLoad&&S.tour&&S.tour.drive&&S.view==="map")tourDrive(true);if(S.pendingSelect&&S.listings.has(S.pendingSelect)){const id=S.pendingSelect;S.pendingSelect=null;const l=S.listings.get(id);go("map");if(map)map.setView([l.lat,l.lng],15);select(id,false);}if(!subscribe._fit){subscribe._fit=true;fitResults();}};
+  const rebuild=()=>{if(!gotSets||(!gotDocs&&!db.github))return;const m=new Map(fromDocs);for(const [k,v] of fromSets)m.set(k,v);for(const [k,v] of m){const t=TOWN[v.area]||TOWN[v.town];if(v.lat!=null&&t&&!inArea(v))m.set(k,Object.assign({},v,{lat:t.c[0],lng:t.c[1],geo:"approx"}));}S.listings=m;const firstLoad=!S.dbReady;S.dbReady=true;render();if(S.pendingTour){const t=S.pendingTour;S.pendingTour=null;openTourLink(t);}else if(firstLoad&&S.tour&&S.tour.drive&&S.view==="map")tourDrive(true);if(S.pendingSelect&&S.listings.has(S.pendingSelect)){const id=S.pendingSelect;S.pendingSelect=null;const l=S.listings.get(id);go("map");if(map)map.setView([l.lat,l.lng],15);select(id,false);}if(!subscribe._fit){subscribe._fit=true;fitResults();}};
   keep(db.collection("sets").limit(100).onSnapshot(snap=>{fromSets=new Map();snap.docs.forEach(d=>{const items=(d.data()||{}).items||{};for(const id in items)fromSets.set(id,Object.assign({},items[id],{id,_ref:"sets/"+d.id}));});gotSets=true;rebuild();},onErr));
   keep(db.collection("listings").limit(1000).onSnapshot(snap=>{fromDocs=new Map(snap.docs.map(d=>[d.id,Object.assign({},d.data(),{id:d.id,_ref:"listings/"+d.id})]));gotDocs=true;rebuild();},onErr));
   keep(db.collection("people").limit(200).onSnapshot(snap=>{S.people=new Map(snap.docs.map(d=>[d.id,d.data()]));render();},onErr));
