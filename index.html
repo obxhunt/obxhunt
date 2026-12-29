@@ -847,7 +847,6 @@ details.pcard.fold{padding:0;gap:0}
             <li><b>See prices by town:</b> tap <b>Stats</b>. It counts every home this site has tracked.</li>
             <li><b>Print a list:</b> tap <b>Print or save</b>.</li>
           </ul></details>
-        <div class="pcard" id="familyLink" hidden style="max-width:620px"></div>
         <form id="otherForm" class="pcard" style="max-width:620px">
           <b>Someone else</b>
           <label class="f" for="otherName">Your name<input type="text" id="otherName" maxlength="40" placeholder="First name" required></label>
@@ -966,7 +965,7 @@ const keep={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):
 const STATUSNAME={Active:"For sale",Pending:"Under contract",Contingent:"Under contract",Unverified:"Not confirmed",Sold:"Sold",Gone:"Off the market"};
 const statusName=x=>STATUSNAME[x]||x||"";
 function message(title,html){$("#msgTitle").textContent=title;$("#msgBody").innerHTML=html;$("#msgModal").hidden=false;const b=$("#msgModal [data-close]");if(b)b.focus();}
-function viewOnly(){message("This phone can look, but not save",`<p>To save homes, write notes or add photos here, open the family link on this phone one time. Any home alert email from this site has it: tap <b>Open on the map</b>. Or ask Drew to text it to you.</p><p>If this phone used to save, opening the link again brings that back.</p>`);}
+function viewOnly(){message("Saving isn't working right now",`<p>You can still look at every home. Close this page, open it again in a few minutes and try once more. If it still won't save, tell Drew.</p>`);}
 function colorFor(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length];}
 function initial(name){return (name||"?").trim().charAt(0).toUpperCase();}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
@@ -1019,7 +1018,7 @@ function savesOf(pid){const d=S.saves.get(pid);return (d&&d.items)||{};}
 function saversOf(lid){const out=[];for(const p of peopleList()){if(savesOf(p.id)[lid])out.push(p);}return out;}
 /* Family favorites: one shared list anyone in the family adds to, separate from each person's own. */
 const isFav=id=>!!S.fam.favorites[id];
-/* Seen in person: shared by the family. A phone that can't save keeps its own marks to itself. */
+/* Seen in person: shared by the family. Until someone picks a name, a phone keeps its own marks to itself. */
 const visitedHere=()=>keep.get("obx.visited",{})||{};
 function visitOf(id){return S.fam.visited[id]||visitedHere()[id]||null;}
 function visitLabel(id){const v=visitOf(id);if(!v)return "";const d=new Date(v.at);return `✓ Seen in person${v.by?" by "+v.by:""}${isNaN(d)?"":", "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;}
@@ -1301,7 +1300,8 @@ function markSeen(id){
 }
 let seenBusy=false;
 async function flushSeen(){
-  if(!S.user||!S.db||S.localMode||S.readOnly||seenBusy)return;const pid=S.user.id,loc=seenLocal(pid);
+  if(!S.user||!S.db||S.localMode||S.readOnly||S.openSave||seenBusy)return; // opened marks are private, so without the family code they stay on this phone
+  const pid=S.user.id,loc=seenLocal(pid);
   const cur=(S.seen.get(pid)||{}).items||{},add=Object.keys(loc).filter(id=>!cur[id]);
   if(!add.length){if(Object.keys(loc).length){try{localStorage.removeItem(SEEN_KEY(pid));}catch(e){}}return;}
   seenBusy=true;try{const items=Object.assign({},cur);add.forEach(id=>items[id]=loc[id]);
@@ -1497,7 +1497,7 @@ function showFilters(on){
 }
 const STANDALONE=!!navigator.standalone||matchMedia("(display-mode: standalone)").matches;
 /* A Home Screen icon opens the exact address it was made from and, on iPhone, starts with none of the browser's saved data. So while
-   these steps are open, a phone that can save puts its code in the address: the icon then opens with saving on. */
+   these steps are open, a phone that has the family code puts it in the address: the icon then opens with email alerts showing. */
 function homeSteps(){
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),clean=location.pathname+location.search;
   if(window.__FAMILY_KEY)try{history.replaceState(history.state,"",clean+"#"+window.__FAMILY_KEY);}catch(e){}
@@ -1901,7 +1901,7 @@ function needUser(){if(S.readOnly){viewOnly();return false;}if(S.user)return tru
 async function write(fn,okMsg){
   if(!S.db){toast("Saving isn't available right now");return false;}
   try{await fn();if(okMsg)toast(okMsg);return true;}
-  catch(e){const c=e&&e.code;if(S.db&&S.db.github){if(c==="viewonly"){viewOnly();return false;}toast(c==="denied"?"Couldn't save: the family data key was refused. Tell Drew.":"Couldn't save. Check your connection and try again.");return false;}
+  catch(e){const c=e&&e.code;if(S.db&&S.db.github){if(c==="viewonly"){viewOnly();return false;}if(c==="busy"){toast("Too many changes today. Try again tomorrow.");return false;}toast(c==="denied"&&!S.openSave?"Couldn't save: the family data key was refused. Tell Drew.":"Couldn't save. Check your connection and try again.");return false;}
     if(c==="invalid_argument"&&!S.localMode){
       // This viewer can read the shared lists but not write them: keep their saves on this device instead.
       goLocal();try{await fn();toast((okMsg?okMsg+". ":"")+"Saved on this device only.");return true;}catch(e2){toast("Couldn't save.");return false;}}
@@ -2037,7 +2037,7 @@ function renderFavs(){
   const items=Object.entries(f).map(([id,v])=>({id,v,l:S.listings.get(id)})).filter(x=>x.l).sort((a,b)=>String(b.v.at).localeCompare(String(a.v.at)));
   if(items.length)sb.appendChild(exportButtons("__fav","Family favorites"));
   if(!items.length){body.innerHTML=`<p class="lede">Nothing here yet. This is one list for the whole family. Open a home and tap <b>☆ Family favorite</b> to add it.</p>`;return;}
-  body.innerHTML=`<p class="lede" style="margin:0 0 12px">One list for the whole family. Anyone who can save can add to it or take a home off.</p><div class="cards">${items.map(({id,v,l})=>{const ph=listingPhoto(l,0);derive(l);return `<div class="scard">${ph?`<img class="sphoto" alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(ph)}" onerror="this.remove()">`:""}
+  body.innerHTML=`<p class="lede" style="margin:0 0 12px">One list for the whole family. Anyone can add to it or take a home off.</p><div class="cards">${items.map(({id,v,l})=>{const ph=listingPhoto(l,0);derive(l);return `<div class="scard">${ph?`<img class="sphoto" alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(ph)}" onerror="this.remove()">`:""}
     <div class="p num">${money(l.price)}</div><div class="a">${esc(l.address)}</div><div class="m num">${esc(l.area)} · ${esc(factLine(l))} · ${l.commute} min drive to the pier</div>
     <div class="m"><span class="pill ${esc(l.status)}">${esc(statusName(l.status))}</span></div>${visitOf(id)?`<div class="vline">${esc(visitLabel(id))}</div>`:""}
     <div class="m">Added by ${esc(v.by)}${v.at?`, ${esc(new Date(v.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}`:""}</div>
@@ -2401,7 +2401,7 @@ async function importShared(){
 
 /* ---------- users ---------- */
 function renderUsers(){
-  familyLinkBox();renderAlerts();
+  renderAlerts();
   document.querySelectorAll("#textSize button").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.size===textStep()));b.onclick=()=>{keep.set("obx.text",+b.dataset.size);applySize();renderUsers();};});
   const g=$("#peopleGrid");g.innerHTML="";
   peopleList().forEach(p=>{const b=document.createElement("button");b.type="button";b.className="pcard";b.setAttribute("aria-pressed",S.user&&S.user.id===p.id?"true":"false");
@@ -2426,7 +2426,7 @@ function renderAlerts(force){
   const box=$("#alertsBox");if(!box)return;
   if(!force&&(S.alertDirty||box.contains(document.activeElement)))return; // don't wipe an edit in progress
   if(!S.db||S.localMode){box.innerHTML="";return;}
-  if(S.readOnly){box.innerHTML=`<div class="pcard" style="max-width:620px"><b>Email alerts</b><p class="hint" style="margin:0">Email addresses and alert settings are private, so they only show on phones where saving is turned on.</p></div>`;return;}
+  if(S.readOnly||S.openSave){box.innerHTML=`<div class="pcard" style="max-width:620px"><b>Email alerts</b><p class="hint" style="margin:0">Email addresses are private, so they don't show here. If you get this site's emails, tap “Open on the map” in one of them to change your alerts.</p></div>`;return;}
   const ppl=peopleList();if(!S.alertPerson||!ppl.some(p=>p.id===S.alertPerson))S.alertPerson=(S.user&&S.user.id)||ppl[0].id;
   const pid=S.alertPerson,who=ppl.find(p=>p.id===pid).name,{email,alerts:a}=alertDoc(pid);
   const opt=(arr,val,lab)=>arr.map(v=>`<option value="${v}" ${+val===v?"selected":""}>${lab(v)}</option>`).join("");
@@ -2478,14 +2478,6 @@ async function saveAlerts(pid,who){
   const cur=S.people.get(pid)||{};
   const ok=await write(()=>S.db.doc("people/"+pid).set(Object.assign({},cur,{name:cur.name||who,email,alerts,updatedAt:new Date().toISOString(),updatedBy:S.user?S.user.name:""})),on||drops?`Alerts on for ${who}`:`Saved ${who}'s settings`);
   if(ok){S.alertDirty=false;renderAlerts(true);}
-}
-function familyLinkBox(){
-  const host=$("#familyLink");if(!host)return;host.innerHTML="";
-  if(!WEB||!window.__FAMILY_KEY){host.hidden=true;return;}
-  host.hidden=false;
-  const url=location.href.split("#")[0]+"#"+window.__FAMILY_KEY;
-  host.innerHTML=`<b>Let another phone save homes</b><p class="hint" style="margin:0">Anyone can look at this site at its normal address. To save homes, write notes or add photos, a phone has to open this link one time. Send it only to family, because it lets them change the lists.</p><div><button class="btn pri" type="button">Copy family link</button></div>`;
-  host.querySelector("button").onclick=()=>{const done=()=>toast("Family link copied");try{navigator.clipboard.writeText(url).then(done,()=>{const t=document.createElement("textarea");t.value=url;t.rows=3;host.appendChild(t);t.select();});}catch(e){}};
 }
 function setUser(p){flushSeen();S._seenSet=null;S.user={id:p.id,name:p.name};S.alertPerson=p.id;S.alertDirty=false;keep.set("obx.user",S.user);S.listPerson=p.id;toast("Hello, "+p.name);render();go("map");}
 function renderWho(){const u=S.user;$("#whoName").textContent=u?u.name:"Choose your name";const td=$("#tabDot");td.hidden=!u;if(u){td.textContent=initial(u.name);td.style.background=colorFor(u.name);}const d=$("#whoDot");d.textContent=u?initial(u.name):"?";d.style.background=u?colorFor(u.name):"var(--muted)";}
@@ -2699,22 +2691,52 @@ function makeLocalDb(){
       async update(d){const cur=C[c].get(id);if(!cur)throw {code:"invalid_argument"};merge(cur,d);if(c==="sets")merge(patches[id]=patches[id]||{},d);persist();fire();}};}};
 }
 const cloneJson=o=>JSON.parse(JSON.stringify(o));
-/* The family's lists as anyone can see them (data/family.json, republished a minute or two after each change). Nothing can be saved here. */
-function makePublicDb(first){
+/* The family's lists as anyone can see them (data/family.json, republished a minute or two after each change).
+   Changes go to the saver (relay/ in obxhunt-data), which holds the GitHub key and only takes this site's own kinds of saves.
+   Its answer is shown from this phone until the published copy catches up. With no saver address, nothing can be saved. */
+function makePublicDb(first,saver){
   const DIR={people:"people",saves:"saves",notes:"notes",listings:"added",shared:"shared"};
-  let files=(first&&first.files)||{};const base=snapshotSets(),subs=[];
+  let pub=(first&&first.files)||{},files={};const base=snapshotSets(),subs=[],HOLD=10*60e3,MINE="obx.mine",LOANS="obx.loans";
+  let mine=keep.get(MINE,{})||{};const photos=new Map();
+  const settle=()=>{let ch=false;for(const p in mine)if(Date.now()-mine[p].at>HOLD||JSON.stringify(pub[p])===JSON.stringify(mine[p].data)){delete mine[p];ch=true;}
+    if(ch)keep.set(MINE,mine);files=Object.assign({},pub);for(const p in mine)files[p]=mine[p].data;
+    const loans=keep.get(LOANS,{})||{}; // loan scenarios are private, so they stay on this phone
+    for(const pid in loans){const p="saves/"+pid+".json",d=files[p];if(!d||!d.items)continue;const c=cloneJson(d);for(const id in loans[pid])if(c.items[id])c.items[id].loan=loans[pid][id];files[p]=c;}};
+  settle();
+  async function send(path,type,body){
+    let r;try{r=await fetch(saver+path,{method:"POST",headers:{"Content-Type":type},body});}catch(e){throw {code:"unavailable"};}
+    let j={};try{j=await r.json();}catch(e){}
+    if(!r.ok)throw {code:["busy","too_large","unsupported_type","denied"].includes(j.code)?j.code:"unavailable"};return j;}
+  async function change(path,set,del){
+    if(!saver)throw {code:"viewonly"};
+    if(path.startsWith("saves/"))for(const id in set.items||{}){const e=set.items[id];if(!e||!("loan" in e))continue;const all=keep.get(LOANS,{})||{},pid=path.slice(6,-5);(all[pid]=all[pid]||{})[id]=e.loan;keep.set(LOANS,all);
+      set=cloneJson(set);delete set.items[id].loan;if(!Object.keys(set.items[id]).length)delete set.items[id];}
+    if(set.items&&!Object.keys(set.items).length)delete set.items;
+    if(Object.keys(set).some(k=>k!=="name")||del.length||path.startsWith("people/")){const j=await send("/change","application/json",JSON.stringify({path,set,del}));mine[path]={at:Date.now(),data:j.data};keep.set(MINE,mine);}
+    settle();subs.forEach(f=>f());}
   const docsOf=c=>{
     if(c==="sets"){const sets=cloneJson(base);
       for(const p in files){if(!p.startsWith("patches/"))continue;const id=p.slice(8,-5);for(const k in sets)if(sets[k].items[id]){Object.assign(sets[k].items[id],files[p]);break;}}
       return Object.entries(sets).map(([id,d])=>({id,exists:true,data:()=>d}));}
     const dir=DIR[c];return dir?Object.keys(files).filter(p=>p.startsWith(dir+"/")).map(p=>({id:p.slice(dir.length+1,-5),exists:true,data:()=>files[p]})):[];};
-  const no=async()=>{throw {code:"viewonly"};};
-  let last=JSON.stringify(files);
-  const poll=async()=>{if(document.visibilityState!=="visible")return;try{const r=await fetch("data/family.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json(),t=JSON.stringify(j.files||{});if(t!==last){last=t;files=j.files||{};subs.forEach(f=>f());}}catch(e){}};
+  let last=JSON.stringify(pub);
+  const poll=async()=>{if(document.visibilityState!=="visible")return;try{const r=await fetch("data/family.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json(),t=JSON.stringify(j.files||{});if(t!==last){last=t;pub=j.files||{};settle();subs.forEach(f=>f());}}catch(e){}};
   setInterval(poll,120000);document.addEventListener("visibilitychange",poll);
-  return {github:true,readOnly:true,upload:no,photoURL:async aid=>/^[a-z0-9]+$/i.test(aid)?"photos/"+aid+".jpg":null,
+  return {github:true,
+    async upload(blob){if(!saver)throw {code:"viewonly"};const j=await send("/photo","image/jpeg",blob);photos.set(j.id,URL.createObjectURL(blob));return j;},
+    async photoURL(aid){if(!/^[a-z0-9]+$/i.test(aid))return null;if(photos.has(aid))return photos.get(aid);const u="photos/"+aid+".jpg";
+      try{return (await fetch(u,{method:"HEAD",cache:"no-cache"})).ok?u:null;}catch(e){return null;}}, // a new photo takes a minute or two to be published
     collection(c){return {limit(){return this;},onSnapshot(n){const f=()=>{const docs=docsOf(c);n({docs,size:docs.length});};subs.push(f);setTimeout(f,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1);};}};},
-    doc(){return {onSnapshot(n){setTimeout(()=>n({exists:false,data:()=>null}),0);return()=>{};},set:no,update:no};}};
+    doc(p){const [c,id]=p.split("/"),path=DIR[c]?DIR[c]+"/"+id+".json":null;return {
+      onSnapshot(n){setTimeout(()=>n({exists:false,data:()=>null}),0);return()=>{};},
+      // Only what this phone changed is sent, so two people saving at once never wipe each other's changes.
+      async set(d){if(!path)return;const was=files[path]||{},out={},del=[];
+        for(const k in d){const dv=d[k],bv=was[k];
+          if(dv&&typeof dv==="object"&&!Array.isArray(dv)&&["items","entries"].includes(k)){for(const x in dv)if(!bv||JSON.stringify(bv[x])!==JSON.stringify(dv[x]))(out[k]=out[k]||{})[x]=dv[x];for(const x in bv||{})if(!(x in dv))del.push([k,x]);}
+          else if(JSON.stringify(dv)!==JSON.stringify(bv))out[k]=dv;}
+        await change(path,out,del);},
+      async update(d){if(c==="sets"){for(const lid in (d&&d.items)||{})await change("patches/"+lid+".json",d.items[lid],[]);return;}
+        if(path)await change(path,d,[]);}};}};
 }
 /* Shared family storage in the private obxhunt-data GitHub repo (one small JSON file per person / listing). */
 function makeGitHubDb(token){
@@ -2857,7 +2879,7 @@ async function boot(){
   S.db=WEB?null:await getCap("db");
   if(S.db){getCap("assets").then(a=>{S.assets=a;});}
   else if(WEB&&window.__DATA_TOKEN){S.db=makeGitHubDb(window.__DATA_TOKEN);S.shared=true;S.assets={upload:b=>S.db.upload(b)};}
-  else if(WEB&&window.__FAMILY){S.db=makePublicDb(window.__FAMILY);S.readOnly=true;}
+  else if(WEB&&window.__FAMILY){const sv=window.__SAVER;S.db=makePublicDb(window.__FAMILY,sv);if(sv){S.openSave=true;S.assets={upload:b=>S.db.upload(b)};}else S.readOnly=true;}
   else{S.db=makeLocalDb();S.localMode=true;showLocalBanner();}
   subscribe();
   if(S.localMode) setTimeout(importShared,300);
@@ -2866,7 +2888,8 @@ boot();
 })();
 };</script>
 <script>(async function(){
-  // Anyone can open the site. The family link (#code) only adds saving: it unlocks the key that writes to the family's lists.
+  // Anyone can open the site and save, through the saver named in data/saver.json. A code after # (still in the alert emails) also shows
+  // email addresses, alert settings and loan scenarios: it unlocks the key to the family's data. Without a working code the site opens as usual.
   var k=null,rest=[],PAGES={top:1,lists:1,users:1};
   ((location.hash||"").slice(1)).split("&").forEach(function(p){if(!p)return;if(p.indexOf("=")<0&&!PAGES[p]&&!k)k=p;else if(p.indexOf("k=")===0)k=p.slice(2);else rest.push(p);});
   var fromLink=!!k;
@@ -2882,12 +2905,13 @@ boot();
       window.__DATA_TOKEN=new TextDecoder().decode(tp);window.__FAMILY_KEY=k;
       try{localStorage.setItem("obx.k",k);}catch(e){}
       if(window.__GSVENC){try{var gp=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(__GSVENC.iv)},key,b64(__GSVENC.ct));window.__GSV_KEY=new TextDecoder().decode(gp);}catch(_){}}
-    }catch(e){ // wrong or old code: still open the site, just without saving
+    }catch(e){ // wrong or old code: open the site the way anyone sees it
       if(!fromLink){try{localStorage.removeItem("obx.k");}catch(_){}}
     }
   }
   try{history.replaceState(null,"",location.pathname+location.search+(rest.length?"#"+rest.join("&"):""));}catch(e){}
-  if(!window.__DATA_TOKEN){try{var fr=await fetch("data/family.json",{cache:"no-cache"});if(fr.ok)window.__FAMILY=await fr.json();}catch(e){}}
+  if(!window.__DATA_TOKEN){try{var fr=await fetch("data/family.json",{cache:"no-cache"});if(fr.ok)window.__FAMILY=await fr.json();}catch(e){}
+    try{var sr=await fetch("data/saver.json",{cache:"no-cache"}),su=sr.ok&&(await sr.json()).url;if(/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(su||""))window.__SAVER=su;}catch(e){}}
   document.getElementById("app").hidden=false;
   window.__startApp();
 })();</script>
