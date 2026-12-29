@@ -14,7 +14,15 @@ const SETS={
  d:[[c("#tab-lists")],[c("#tab-users")],[...town("Duck"),c("#exportBtn")],[c("#list .heart")]],
  p:[[],[c('#sheetBtn')],[...town('Kitty Hawk'),c('#tourBtn'),c('#tourGo'),()=>wait(1200)],[c('#sheetBtn'),c('#list .item')]],
  e:[[c("#tab-lists"),async f=>f.contentDocument.querySelectorAll("#listPeople .chip")[1].click(),go("#view-lists .page",260)],[c("#tab-users"),go("#view-users .page",560)],[c("#sheetBtn"),c("#list .item"),c("#dSeen"),c("#dClose"),()=>wait(800)],[at(36.06,-76.6),c("#liveBtn"),()=>wait(900)]]};
-(async()=>{await wait(6500);for(const st of SETS[q.get("s")||"a"].slice(0,+(q.get("n")||4))){const f=document.createElement("iframe");f.style.cssText=`border:0;width:${W}px;height:${H}px;background:#fff;flex:none`;f.src=page+"?r="+Math.random();document.body.appendChild(f);
+if(q.get("s")==="pdf")(async()=>{await wait(6500);const f=document.createElement("iframe");f.style.cssText="border:0;width:390px;height:844px;background:#fff;flex:none";f.src=page+"?r="+Math.random();document.body.appendChild(f);
+  await new Promise(r=>f.onload=r);await wait(700);const w=f.contentWindow;let got;const old=w.URL.createObjectURL.bind(w.URL);w.URL.createObjectURL=b=>{if(b.type==="application/pdf")got=b;return old(b)};
+  try{for(const s of [...town(q.get("t")||"Kitty Hawk"),c("#exportBtn"),c('[data-x="pdf"]')])await s(f);for(let i=0;i<120&&!got;i++)await wait(500);
+   const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";document.head.appendChild(sc);await new Promise(r=>sc.onload=r);
+   const wk=await(await fetch("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js")).blob();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(wk);
+   const d=await pdfjsLib.getDocument({data:await got.arrayBuffer()}).promise;f.remove();const from=+(q.get("from")||1);
+   for(let i=from;i<=Math.min(d.numPages,from+1);i++){const pg=await d.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:795/v0.width}),cv=document.createElement("canvas");cv.width=v.width;cv.height=v.height;cv.style.cssText="flex:none;align-self:flex-start";document.body.appendChild(cv);await pg.render({canvasContext:cv.getContext("2d"),viewport:v}).promise;}
+   document.title="PDF pages "+d.numPages;}catch(e){document.title="ERR "+e.message;}
+})();else (async()=>{await wait(6500);for(const st of SETS[q.get("s")||"a"].slice(0,+(q.get("n")||4))){const f=document.createElement("iframe");f.style.cssText=`border:0;width:${W}px;height:${H}px;background:#fff;flex:none`;f.src=page+"?r="+Math.random();document.body.appendChild(f);
   await new Promise(r=>f.onload=r);await wait(700);if(Z){f.contentWindow.localStorage.setItem("obx.size",Z);f.contentDocument.documentElement.style.fontSize=16*Z+"px";}
   f.contentWindow.sessionStorage.clear();
   try{for(const s of st)await s(f);}catch(e){document.title="ERR "+e.message;}
