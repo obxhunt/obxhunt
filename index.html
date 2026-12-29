@@ -464,7 +464,10 @@ input[type=range]{height:44px;min-width:0}
 
 /* map */
 .mapbtns .btn{background:var(--panel);min-height:50px}
-.mapbtns .live{background:#1a56b8;border-color:#1a56b8;color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mapbtns .btn.live{width:52px;height:52px;padding:0;border-radius:14px;color:#1a6fe0;background:var(--panel)}
+.mapbtns .live[aria-pressed="true"] path,.arr path{fill:currentColor}.arr{color:#1a6fe0}.arr svg{vertical-align:-3px}
+.mapbtns .live.finding svg{animation:finding 1s ease-in-out infinite alternate}@keyframes finding{to{opacity:.3}}
 .leaflet-control-zoom a{width:48px!important;height:48px!important;line-height:46px!important;font-size:1.7rem!important}
 .town-label{font-size:.95rem}
 .frf-pin b{font-size:.9rem}
@@ -547,7 +550,7 @@ details.pcard.fold{padding:0;gap:0}
 #exportBody,#msgModal .dbody{display:grid;gap:12px;padding:16px}
 #msgBody ol{padding-left:24px;margin:8px 0;display:grid;gap:8px}#msgBody p{margin:0 0 8px}
 #toast{font-size:1.0625rem;border-radius:14px;padding:13px 20px;text-align:center;width:max-content;box-sizing:border-box}
-.loan-grid .row2{gap:12px;align-items:end}
+.loan-grid .row2{gap:12px;align-items:start}
 @media (max-width:640px){
   .modal:has(.dialog.small){padding:14px;place-items:center}
   .dialog.small{height:auto;max-height:100%;border-radius:16px;border:1px solid var(--line)}
@@ -560,7 +563,7 @@ details.pcard.fold{padding:0;gap:0}
   #panel{height:var(--sheet-h)}
   #sheetBtn{display:inline-flex}
   .panel-head{padding:0 14px 10px}
-  #panel.mini{height:84px}#view-map.sheet-mini{--sheet-h:84px}
+  #panel.mini{height:var(--sheet-h)}#view-map.sheet-mini{--sheet-h:calc(74px + env(safe-area-inset-bottom,0px))}
   #panel.full{height:calc(100% - 8px)}#view-map.sheet-full{--sheet-h:calc(100% - 8px)}
   .mapbtns{right:10px;bottom:calc(var(--sheet-h) + 40px)}
   .leaflet-container .leaflet-control-attribution{font-size:10px!important;line-height:14px;max-width:100vw;box-sizing:border-box;padding:0 6px;background:rgba(255,255,255,.82)!important;color:#23303f!important}
@@ -582,6 +585,48 @@ details.pcard.fold{padding:0;gap:0}
 .ibtns{display:grid;grid-template-columns:1fr 1fr}.actions.two{grid-template-columns:1fr 1fr}
 .btn[aria-pressed="true"].fav,#dFav[aria-pressed="true"],#dSeen[aria-pressed="true"],[data-t="fav"][aria-pressed="true"]{background:var(--ink);color:var(--panel)}
 .seg.stack{display:flex;flex-direction:column}.seg.stack button{width:100%;min-height:50px}.seg.stack button+button{border-left:0;border-top:1px solid var(--line)}
+@media (pointer:coarse){select,input[type=text],input[type=number],input[type=url],input[type=email],textarea,.searchbar input,.listhead select{font-size:max(16px,1.0625rem)}}
+.actions .one{grid-column:1/-1}.item .open{gap:0 12px}
+#keyPanel{z-index:1010}
+.scardx{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;display:grid;gap:10px;min-width:0}
+.scardx h2,.scardx h3{margin:0;font-family:var(--f-ui);font-size:1.125rem;font-weight:700}.scardx h3{font-size:1.0625rem;margin-top:4px}
+.scardx .hint{margin:0;font-size:.94rem}
+.shero{margin:0;font-size:1.125rem;font-weight:600}.shero b{font-size:3.3rem;line-height:1;font-weight:700;margin-right:6px}
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.4rem,100%),1fr));gap:8px}
+.stile{background:var(--panel-2);border-radius:10px;padding:8px 12px;display:grid;align-content:start;min-width:0}
+.stile span{font-size:1rem}.stile b{font-size:1.5rem;line-height:1.25}.stile small{font-size:.94rem;color:var(--muted)}
+.sbars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:fit-content(46%) 1fr auto;gap:7px 10px}
+.sbars li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center}
+.sn{display:grid;line-height:1.25;font-size:1rem}.sn small,.sx small{color:var(--muted);font-size:.94rem}
+.sb{height:16px;border-left:1px solid var(--line);min-width:0}.sb i{display:block;height:100%;background:var(--house);border-radius:0 4px 4px 0}
+.sbars b{text-align:right;font-variant-numeric:tabular-nums}
+.sx{display:grid;flex:1;min-width:0}.scardx .stopbtn:last-child{border-bottom:0}
+#statsBody{gap:12px}
+@media (min-width:900px){#statsBody{max-width:640px}}
+@media (max-width:899px){
+  .bar{padding-block:4px}.tabs{border-radius:12px}.tabs button{min-height:44px;flex:1 1 auto;white-space:nowrap;font-size:min(1.0625rem,5.1vw);padding:4px 6px}
+  .btn,.btn.sm,.seg button,.basemap button{min-height:44px;padding-block:6px}.btn.big{min-height:48px}
+  select,input[type=text],input[type=number],input[type=url],input[type=email]{min-height:46px}
+  .panel-head{padding:0 12px 8px}.ptools{padding:8px 12px;gap:8px;display:grid;grid-template-columns:5fr 7fr}.ptools .btn{padding-inline:6px}
+  #panel:not(.full) .ptools .lst{display:none}
+  #tourBtn{min-height:44px;order:2}#filterBtn{order:1}.ptools .lst{order:3}
+  .wd{display:none}
+  #chipbar{padding:8px 12px 0;gap:6px}#chipbar .fchip{padding:0 2px 0 12px}
+  .listhead{padding:6px 12px 8px;gap:4px 10px}.listhead select{padding:6px 10px;min-height:44px}
+  .item{padding:12px 12px 12px 0}.item .main{gap:3px}.thumb,.thumbwrap{height:156px}
+  .item .open{padding-top:3px}.item .a{flex:0 1 auto}.item .p{font-size:1.35rem}
+  .ibtns{display:flex;gap:6px;margin-top:5px}.ibtns .btn{flex:1 1 auto;padding:6px 8px;font-size:1rem}
+  .ffoot{padding:8px 12px}.filters{padding:0 12px 10px}.fbody{gap:10px;padding:2px 0 12px}
+  .dbar{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top,0px))}
+  #drawer .dbody{padding:12px 12px calc(24px + env(safe-area-inset-bottom,0px));gap:12px}
+  .dhead .p{font-size:1.7rem}.dhead .a{font-size:1.2rem}.dhead .hf,.dhead .hc{font-size:1.0625rem;margin-top:3px}
+  .actions,.actions.two{gap:8px}details.fold>summary{min-height:48px}
+  #tourCard{padding:10px;gap:8px}.tph{width:96px;height:84px}.btn.go{min-height:54px;font-size:1.25rem}.trow{gap:6px}.trow .btn{min-height:46px;padding:6px 8px}
+  #liveCard{padding:8px 10px;gap:6px}
+  .page{padding-block:12px 32px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.page h1{font-size:1.5rem}
+  .mapbtns .btn{min-height:46px}.mapbtns{gap:6px}
+  #keyPanel{max-height:calc(100% - var(--sheet-h) - 16px)}
+}
 </style>
 </head><body>
 <div id="lock" hidden><div class="box"><h1>OBX House Hunt</h1><p>The homes didn't load. Check your internet connection, then try again.</p><p><button class="btn pri" type="button" onclick="location.reload()">Try again</button></p></div></div>
@@ -591,6 +636,7 @@ details.pcard.fold{padding:0;gap:0}
     <nav class="tabs" role="tablist" aria-label="Pages">
       <button role="tab" id="tab-map" aria-selected="true" data-view="map">Map</button>
       <button role="tab" id="tab-lists" aria-selected="false" data-view="lists">Saved homes</button>
+      <button role="tab" id="tab-stats" aria-selected="false" data-view="stats">Stats</button>
       <button role="tab" id="tab-users" aria-selected="false" data-view="users">People<span class="dot" id="tabDot" hidden></span></button>
     </nav>
     <button class="who" id="whoBtn" type="button" title="Change who is using the site"><span class="dot" id="whoDot">?</span><span id="whoName">Choose your name</span></button>
@@ -606,8 +652,8 @@ details.pcard.fold{padding:0;gap:0}
         <div class="ptools">
           <button class="btn pri" id="tourBtn" type="button">Drive these homes</button>
           <button class="btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPane">Filters</button>
-          <button class="btn" id="exportBtn" type="button">Print or save</button>
-          <button class="btn" id="addBtn" type="button">Add a home</button>
+          <button class="btn lst" id="exportBtn" type="button">Print or save</button>
+          <button class="btn lst" id="addBtn" type="button">Add a home</button>
         </div>
         <div class="scroll" id="panelScroll">
           <div id="filterPane" hidden>
@@ -758,7 +804,7 @@ details.pcard.fold{padding:0;gap:0}
           </ul>
         </div>
         <div class="mapbtns">
-          <button class="btn live" id="liveBtn" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M21 3 3 10.5l7.5 3L13.500 21z" fill="currentColor"/></svg><span id="liveTxt">Show where I am</span></button>
+          <button class="btn live" id="liveBtn" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="liveTxt" class="sr">Show where I am</span></button>
           <button class="btn" id="keyBtn" type="button" aria-expanded="false" aria-controls="keyPanel">Map options</button>
         </div>
       </div>
@@ -774,11 +820,15 @@ details.pcard.fold{padding:0;gap:0}
       </div></div>
     </section>
 
+    <section class="view" id="view-stats" hidden>
+      <div class="page"><div class="wrap" id="statsBody"></div></div>
+    </section>
+
     <section class="view" id="view-users" hidden>
       <div class="page"><div class="wrap">
         <div><h1>Who is using this phone?</h1><p class="lede">Tap your name. Homes you save and notes you write go under that name.</p></div>
         <div class="people" id="peopleGrid"></div>
-        <div class="pcard" id="textSize" style="max-width:620px"><b>Text size</b><div class="seg" role="group" aria-label="Text size"><button type="button" data-size="1">Normal</button><button type="button" data-size="1.15">Large</button><button type="button" data-size="1.32">Largest</button></div></div>
+        <div class="pcard" id="textSize" style="max-width:620px"><b>Text size</b><div class="seg" role="group" aria-label="Text size"><button type="button" data-size="0">Normal</button><button type="button" data-size="1">Large</button><button type="button" data-size="2">Largest</button></div></div>
         <div id="alertsBox"></div>
         <div class="pcard" id="homeScreen" hidden style="max-width:620px"><b>Keep this site on your phone like an app</b><p class="hint" style="margin:0">It gets its own picture on your Home Screen, next to your other apps.</p><div><button class="btn pri" type="button" id="homeBtn">Show me how</button></div></div>
         <details class="pcard fold" style="max-width:620px"><summary>How to use this site</summary>
@@ -788,9 +838,10 @@ details.pcard.fold{padding:0;gap:0}
             <li><b>Keep a home:</b> open it and tap <b>Save</b>. It goes under your name in <b>Saved homes</b>.</li>
             <li><b>Share a favorite:</b> tap <b>☆ Family favorite</b> to put a home on the list everyone shares.</li>
             <li><b>Mark a home as seen:</b> open it and tap <b>Mark as seen</b>. It gets a check mark on the map.</li>
-            <li><b>Drive around:</b> tap <b>Show where I am</b>. The blue dot moves with you and the closest home shows at the top.</li>
+            <li><b>Drive around:</b> tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map. The blue dot moves with you and the closest home shows at the top.</li>
             <li><b>Get directions:</b> open a home and tap <b>Directions</b>.</li>
             <li><b>Tour homes by car:</b> choose <b>Filters</b>, then tap <b>Drive these homes</b>. It starts from where you are, or you can pick the south or north end. Tap <b>Go</b> for directions, come back, and tap <b>Seen it, next home</b>.</li>
+            <li><b>See prices by town:</b> tap <b>Stats</b>. It counts every home this site has tracked.</li>
             <li><b>Print a list:</b> tap <b>Print or save</b>.</li>
           </ul></details>
         <div class="pcard" id="familyLink" hidden style="max-width:620px"></div>
@@ -1177,13 +1228,13 @@ function setSheet(st){
   const p=$("#panel"),v=$("#view-map");
   p.classList.toggle("mini",st==="mini");p.classList.toggle("full",st==="full");
   v.classList.remove("sheet-mini","sheet-full");if(st!=="mid")v.classList.add("sheet-"+st);
-  S.sheet=st;S.listHidden=st==="mini";
+  S.sheet=st;S.listHidden=st==="mini";fitSheet();
   $("#sheetBtn").textContent=st==="full"?"See map":"See list";if(st==="mini"&&S.filtering)showFilters(false);if(st!=="mini"&&LV.on)liveList(true);
   $("#sheetHandle").setAttribute("aria-label",st==="full"?"Shrink the list":"Expand the list");
   setTimeout(()=>map&&map.invalidateSize(),280);
 }
 function midH(){const p=$("#panel");return [...p.children].slice(0,3).reduce((t,e)=>t+e.getBoundingClientRect().height,0)||206;}
-function fitSheet(){if(innerWidth<900){const h=midH(),v=$("#view-map"),t=Math.round(h)+"px";if(h>100&&v.style.getPropertyValue("--midh")!==t)v.style.setProperty("--midh",t);}}
+function fitSheet(){if(innerWidth<900&&S.sheet!=="full"){const h=midH(),v=$("#view-map"),t=Math.round(h)+"px";if(h>100&&v.style.getPropertyValue("--midh")!==t)v.style.setProperty("--midh",t);}}
 let sheetClickBlock=false;
 function initSheetDrag(){
   const p=$("#panel"),v=$("#view-map");
@@ -1397,7 +1448,7 @@ function renderList(){
       ${visitOf(l.id)?`<span class="vline">${esc(visitLabel(l.id))}</span>`:""}
       ${sv.length?`<span class="savers">${sv.map(p=>`<span class="dot" style="background:${colorFor(p.name)}" aria-hidden="true">${initial(p.name)}</span>`).join("")}<span class="m">Saved by ${esc(sv.map(p=>p.name).join(", "))}</span></span>`:""}
       <div class="ibtns"><button class="btn heart" type="button" aria-pressed="${mine}">${mine?"♥ Saved":"♡ Save"}</button>
-      <button class="btn fav" type="button" aria-pressed="${isFav(l.id)}">${isFav(l.id)?"★ Family favorite":"☆ Family favorite"}</button>
+      <button class="btn fav" type="button" aria-pressed="${isFav(l.id)}" aria-label="Family favorite">${isFav(l.id)?"★":"☆"} Family<span class="wd"> favorite</span></button>
       <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_FIRST?dl.apple:dl.google)}">Directions</a>
       <a class="btn photolink" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}" aria-label="See ${esc(l.address)} on Zillow">Zillow</a></div></div>`;
     {const c=li.querySelector(".car.mini");if(c)initCarousel(c,l,{ahead:1,lazy:true,onEmpty:()=>c.remove()});}
@@ -1422,12 +1473,16 @@ function render(){
   if(LV.on)liveUi();
   if(S.selected) renderDrawer();
   if(S.view==="lists") renderLists();
+  if(S.view==="stats") renderStats();
   if(S.view==="users") renderUsers();
   renderWho();
 }
 
 /* ---------- text size (People page) ---------- */
-function applySize(){const el=document.documentElement;el.style.fontSize="";const k=keep.get("obx.size",1)||1;if(k!==1)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*k).toFixed(1)+"px";}
+const TEXT_SIZES=[0.87,1,1.15]; // Normal, Large, Largest, as a share of the phone's own text size
+/* 0, 1 or 2. Phones that picked a size before Dec 28, 2026 kept it as 1, 1.15 or 1.32 in obx.size. */
+function textStep(){const v=keep.get("obx.text",null);return [0,1,2].includes(v)?v:Math.max(0,[1,1.15,1.32].indexOf(keep.get("obx.size",1)));}
+function applySize(){const el=document.documentElement;el.style.fontSize="";el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize||"16")*TEXT_SIZES[textStep()]).toFixed(1)+"px";}
 
 /* ---------- list panel: filters open in place of the list ---------- */
 function showFilters(on){
@@ -1460,7 +1515,7 @@ function wireEasy(){
   $("#sheetBtn").onclick=()=>{if(S.sheet==="full"){if(S.filtering)showFilters(false);setSheet("mini");}else setSheet("full");};
   $("#exportBtn").onclick=()=>{$("#exportTitle").textContent="Print or save";openExport("__filter","");};
   $("#liveBtn").onclick=liveTap;$("#tourBtn").onclick=tourAsk;
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&LV.on)keepAwake();});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;applySize();if(LV.on)keepAwake();});
 }
 
 /* ---------- print or save ---------- */
@@ -1571,7 +1626,7 @@ function wireTour(box){box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=
 /* The big card: which home is next, and one button to drive there. */
 function tourCard(){
   const c=$("#tourCard"),t=S.tour;document.getElementById("view-map").classList.toggle("touring",!!(t&&t.drive));
-  $("#tourBtn").textContent=t?(tourCur()?`Back to your tour (stop ${routeStop(tourCur())} of ${t.ids.length})`:"Back to your tour"):"Drive these homes";
+  $("#tourBtn").textContent=t?(tourCur()?`Back to stop ${routeStop(tourCur())} of ${t.ids.length}`:"Back to your tour"):"Drive these homes";
   if(map){if(t&&t.drive)map.removeLayer(markerLayer);else if(!map.hasLayer(markerLayer))markerLayer.addTo(map);}
   if(!t||!t.drive){c.hidden=true;c.innerHTML="";t&&(t.key=null);TC.key=null;return;}
   const id=tourCur(),l=id&&derive(S.listings.get(id)),left=t.ids.filter(x=>!t.done[x]).length;
@@ -1631,8 +1686,8 @@ function liveStop(){
 }
 function liveFail(e){
   if(e&&e.code===1){liveStop();message("Location is turned off",/iPhone|iPad|iPod/.test(navigator.userAgent)
-      ?`<p>To see yourself on the map:</p><ol><li>Open the <b>Settings</b> app.</li><li>Tap <b>Privacy &amp; Security</b>, then <b>Location Services</b>. Make sure it is on.</li><li>Tap <b>Safari Websites</b> and choose <b>While Using the App</b>.</li><li>Come back here and tap <b>Show where I am</b>. Tap <b>Allow</b> if it asks.</li></ol>`
-      :`<p>Your browser didn't share your location. Open the site settings next to the web address, turn on <b>Location</b>, then tap <b>Show where I am</b> again.</p>`);return;}
+      ?`<p>To see yourself on the map:</p><ol><li>Open the <b>Settings</b> app.</li><li>Tap <b>Privacy &amp; Security</b>, then <b>Location Services</b>. Make sure it is on.</li><li>Tap <b>Safari Websites</b> and choose <b>While Using the App</b>.</li><li>Come back here and tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map. Tap <b>Allow</b> if it asks.</li></ol>`
+      :`<p>Your browser didn't share your location. Open the site settings next to the web address, turn on <b>Location</b>, then tap the arrow <span class="arr"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> on the map again.</p>`);return;}
   if(!LV.pos)liveUi("Can't find you yet. It works best outdoors or in the car.");
 }
 function liveMove(p){
@@ -1659,7 +1714,7 @@ function liveCenter(zoomIn){
 /* The closest home that fits the filters, shown over the map. */
 function liveUi(msg){
   const b=$("#liveBtn"),card=$("#liveCard");
-  b.setAttribute("aria-pressed",String(LV.on&&LV.follow));$("#liveTxt").textContent=!LV.on?"Show where I am":!LV.pos?"Finding you…":LV.follow?"Following you":"Back to me";
+  b.setAttribute("aria-pressed",String(LV.on&&LV.follow));b.classList.toggle("finding",LV.on&&!LV.pos);$("#liveTxt").textContent=!LV.on?"Show where I am":!LV.pos?"Finding you…":LV.follow?"Following you":"Back to me";
   document.getElementById("view-map").classList.toggle("live",LV.on);
   tourCard();
   if(!LV.on||(LV.pos&&S.tour&&S.tour.drive)){card.hidden=true;card.innerHTML="";LV.cardKey=null;return;}
@@ -1712,7 +1767,7 @@ function linksFor(l){
   return out;
 }
 function select(id,pan){
-  if(S.selected!==id&&S.view==="map")S.cameFrom=S.cameFrom==="lists-go"?"lists":null;S.selected=id;const l=S.listings.get(id);if(!l)return;
+  if(S.selected!==id&&S.view==="map")S.cameFrom=/-go$/.test(S.cameFrom||"")?S.cameFrom.slice(0,-3):null;S.selected=id;const l=S.listings.get(id);if(!l)return;
   markSeen(id);
   renderDrawer();updateMarkers();
   document.querySelectorAll(".item.sel").forEach(e=>e.classList.remove("sel"));
@@ -1723,7 +1778,7 @@ function select(id,pan){
   if(!(history.state&&history.state.obxDrawer)){try{history.pushState({obxDrawer:1},"");}catch(e){}}
 }
 window.addEventListener("popstate",()=>{if(history.state&&(history.state.obxDrawer||history.state.obxPhotos))return;if(S.selected&&!$("#drawer").hidden)closeDrawer(true);});
-function closeDrawer(fromBack){if(fromBack!==true&&history.state&&history.state.obxDrawer){try{history.back();}catch(e){}}const back=S.cameFrom==="lists";S.cameFrom=null;S.selected=null;$("#drawer").hidden=true;updateMarkers();if(back)go("lists");if(innerWidth<900&&S.sheetBefore){setSheet(S.sheetBefore);S.sheetBefore=null;}}
+function closeDrawer(fromBack){if(fromBack!==true&&history.state&&history.state.obxDrawer){try{history.back();}catch(e){}}const back=S.cameFrom==="lists"||S.cameFrom==="stats"?S.cameFrom:null;S.cameFrom=null;S.selected=null;$("#drawer").hidden=true;updateMarkers();if(back)go(back);if(innerWidth<900&&S.sheetBefore){setSheet(S.sheetBefore);S.sheetBefore=null;}}
 function renderDrawer(){
   const l=S.listings.get(S.selected);const d=$("#drawer");
   if(!l){d.hidden=true;return;}
@@ -1736,7 +1791,7 @@ function renderDrawer(){
   const caret=foc&&/^d(My)?Note$/.test(foc)?document.activeElement.selectionStart:null;
   const draft=S.drafts[l.id]||{},dl=dirLinks(l),stop=routeStop(l.id);
   const fold=(k,t,h)=>`<details class="fold" data-fold="${k}" ${S.open[k]?"open":""}><summary>${t}</summary><div class="foldin">${h}</div></details>`;
-  const dirBtn=(n,u,pri)=>`<a class="btn big${pri?" ink":""}" target="_blank" rel="noopener" href="${esc(u)}">Directions in ${n}</a>`;
+  const dirBtn=(n,u,pri)=>`<a class="btn big${pri?" ink one":""}" target="_blank" rel="noopener" href="${esc(u)}" aria-label="Directions in ${n}">${pri?"Directions in ":""}${n}</a>`;
   d.innerHTML=`
    <div class="dbar"><button class="btn big" type="button" id="dClose">‹ Back</button><button class="btn big ${mine?"ink":"pri"}" type="button" id="dSave" aria-pressed="${!!mine}">${mine?"♥ Saved":"♡ Save"}</button></div>
    <div class="dbody" data-id="${esc(l.id)}">
@@ -1759,12 +1814,12 @@ function renderDrawer(){
        <button class="btn big" type="button" id="dFav" aria-pressed="${isFav(l.id)}">${isFav(l.id)?"★ Family favorite":"☆ Family favorite"}</button>
        <button class="btn big" type="button" id="dSeen" aria-pressed="${!!visitOf(l.id)}">${visitOf(l.id)?"✓ Seen":"Mark as seen"}</button></div>
      ${visitOf(l.id)?`<p class="vline" style="margin:-8px 0 0">${esc(visitLabel(l.id))}</p>`:""}
-     <div class="actions">
-       ${stop&&tourCur()!==l.id?`<button class="btn big" type="button" id="dNext">Make this the next stop</button>`:""}
+     <div class="actions two">
+       ${stop&&tourCur()!==l.id?`<button class="btn big one" type="button" id="dNext">Make this the next stop</button>`:""}
        ${APPLE_FIRST?dirBtn("Apple Maps",dl.apple,1)+dirBtn("Google Maps",dl.google):dirBtn("Google Maps",dl.google,1)+dirBtn("Apple Maps",dl.apple)}
-       <a class="btn big" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}">See it on Zillow</a>
-       <button class="btn big" type="button" id="dLoan">Monthly payment</button>
-       ${S.assets?`<label class="btn big" for="dPhotoIn">Add your own photo</label><input type="file" id="dPhotoIn" accept="image/*" multiple hidden>`:""}
+       <a class="btn big" target="_blank" rel="noopener" href="${esc(linksFor(l)[1][1])}" aria-label="See it on Zillow">Zillow</a>
+       <button class="btn big${S.assets?"":" one"}" type="button" id="dLoan">Monthly payment</button>
+       ${S.assets?`<label class="btn big" for="dPhotoIn">Add a photo</label><input type="file" id="dPhotoIn" accept="image/*" multiple hidden>`:""}
      </div>
      ${mine?`<div class="sec"><h3>${esc(S.user.name)}'s note</h3><textarea id="dMyNote" rows="3" aria-label="Your note on this home" placeholder="Why you like it, questions to ask…">${esc(draft.my!=null?draft.my:mine.note||"")}</textarea><div style="margin-top:8px"><button class="btn" type="button" id="dSaveNote">Save my note</button></div>${mine.loan?`<p class="hint">Saved payment: ${esc(loanSummary(mine.loan))}</p>`:""}</div>`:""}
      <div class="sec"><h3>What the family says</h3>
@@ -1793,7 +1848,7 @@ function renderDrawer(){
        <span>Map dot</span><span>${l.geo==="approx"?'<span class="approx">Approximate. The exact spot is filled in by a later update.</span>':"Exact address match"}</span>
        ${l.statusBy?`<span>Status set by</span><span>${esc(l.statusBy)} on ${esc(l.statusAt||"")}</span>`:""}
      </div>`)}
-     <button class="btn big" type="button" id="dClose2">‹ Back to ${S.cameFrom==="lists"?"saved homes":"the map"}</button>
+     <button class="btn big" type="button" id="dClose2">‹ Back to ${S.cameFrom==="lists"?"saved homes":S.cameFrom==="stats"?"stats":"the map"}</button>
    </div>`;
   d.querySelectorAll("details[data-fold]").forEach(x=>x.addEventListener("toggle",()=>{S.open[x.dataset.fold]=x.open;}));
   $("#dClose2").onclick=()=>closeDrawer();if($("#dNext"))$("#dNext").onclick=()=>tourNext(l.id);
@@ -2342,7 +2397,7 @@ async function importShared(){
 /* ---------- users ---------- */
 function renderUsers(){
   familyLinkBox();renderAlerts();
-  document.querySelectorAll("#textSize button").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.size===(keep.get("obx.size",1)||1)));b.onclick=()=>{keep.set("obx.size",+b.dataset.size);applySize();renderUsers();};});
+  document.querySelectorAll("#textSize button").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.size===textStep()));b.onclick=()=>{keep.set("obx.text",+b.dataset.size);applySize();renderUsers();};});
   const g=$("#peopleGrid");g.innerHTML="";
   peopleList().forEach(p=>{const b=document.createElement("button");b.type="button";b.className="pcard";b.setAttribute("aria-pressed",S.user&&S.user.id===p.id?"true":"false");
     const n=Object.keys(savesOf(p.id)).length;
@@ -2432,8 +2487,67 @@ function renderWho(){const u=S.user;$("#whoName").textContent=u?u.name:"Choose y
 
 /* ---------- navigation ---------- */
 function go(v){
-  S.view=v;["map","lists","users"].forEach(x=>{$("#view-"+x).hidden=x!==v;$("#tab-"+x).setAttribute("aria-selected",x===v?"true":"false");});
-  if(v==="lists")renderLists();if(v==="users")renderUsers();if(v==="map"&&map)setTimeout(()=>map.invalidateSize(),0);
+  S.view=v;["map","lists","stats","users"].forEach(x=>{$("#view-"+x).hidden=x!==v;$("#tab-"+x).setAttribute("aria-selected",x===v?"true":"false");});
+  if(v==="lists")renderLists();if(v==="users")renderUsers();if(v==="stats"){renderStats();$("#view-stats .page").scrollTop=S.statTop||0;S.statTop=0;}if(v==="map"&&map)setTimeout(()=>{fitSheet();map.invalidateSize();},0);
+}
+
+/* ---------- stats: every home tracked so far, worked out from the listings on the page ---------- */
+const TRACK_START="2026-10-19"; // first day the site kept listings; months before it are incomplete
+const STAT_KINDS=[["all","All"],["house","Houses"],["condo","Condos"],["lot","Lots"]];
+const STAT_BANDS={house:[3e5,4e5,5e5,6e5,8e5,1e6,15e5],condo:[2e5,3e5,4e5,5e5,6e5,8e5],lot:[5e4,1e5,15e4,2e5,3e5,5e5]};STAT_BANDS.all=STAT_BANDS.house;
+const middle=a=>{const v=a.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y),n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null;};
+function daysFrom(a,b){const n=Math.round((Date.parse(String(b).slice(0,10))-Date.parse(String(a).slice(0,10)))/864e5);return isFinite(n)&&n>=0?n:null;}
+function statToday(){const d=new Date(SNAP.checkedAt||SNAP.asOf||Date.now());return (isNaN(d)?new Date():d).toLocaleDateString("en-CA",{timeZone:"America/New_York"});}
+function monthsFrom(start,end){const o=[];let [y,m]=start.split("-").map(Number);const e=end.slice(0,7);for(;;){const k=y+"-"+String(m).padStart(2,"0");if(k>e||o.length>600)break;o.push(k);if(++m>12){m=1;y++;}}return o;}
+function statsOf(kind){
+  const L=[...S.listings.values()].filter(l=>kind==="all"||l.kind===kind).map(derive),today=statToday();
+  const by=f=>L.filter(f),sale=by(l=>l.status==="Active"),pend=by(l=>l.status==="Pending"||l.status==="Contingent"),sold=by(l=>l.status==="Sold"),gone=by(l=>l.status==="Gone");
+  const open=sale.concat(pend),cuts=open.filter(l=>l.prevPrice>l.price);
+  const edges=STAT_BANDS[kind],bands=edges.concat(Infinity).map((hi,i)=>{const lo=i?edges[i-1]:0;return {name:i===0?"Under "+kmoney(hi):hi===Infinity?kmoney(lo)+" and up":kmoney(lo)+" to "+kmoney(hi),n:sale.filter(l=>l.price>=lo&&l.price<hi).length};});
+  const townNames=[...new Set(L.map(l=>l.area))],towns=townNames.map(t=>{const x=sale.filter(l=>l.area===t);return {name:t,n:x.length,mid:middle(x.map(l=>l.price)),all:L.filter(l=>l.area===t).length};});
+  const months=monthsFrom(TRACK_START,today).slice(-12),count=(a,f)=>months.map(m=>({m,n:a.filter(l=>String(l[f]||"").slice(0,7)===m).length}));
+  const real=sold.filter(l=>l.soldPrice&&l.price);
+  return {kind,today,all:L,sale,pend,sold,gone,open,cuts,bands,towns,
+    price:middle(sale.map(l=>l.price)),ppsf:middle(sale.filter(l=>l.kind!=="lot").map(l=>l.ppsf)),days:middle(sale.map(l=>l.listedAt?daysFrom(l.listedAt,today):null)),
+    cutShare:open.length?cuts.length/open.length:null,cutSize:middle(cuts.map(l=>l.prevPrice-l.price)),cutPct:middle(cuts.map(l=>(l.prevPrice-l.price)/l.prevPrice)),
+    soldPrice:middle(sold.map(l=>l.price)),soldDays:middle(sold.map(l=>l.listedAt&&l.soldSeenAt?daysFrom(l.listedAt,l.soldSeenAt):null)),real:real.length,realShare:middle(real.map(l=>l.soldPrice/l.price)),
+    kinds:STAT_KINDS.slice(1).map(([k,name])=>{const x=L.filter(l=>l.kind===k&&l.status==="Active");return {name,n:x.length,mid:middle(x.map(l=>l.price))};}),
+    listed:count(L,"listedAt"),soldBy:count(sold,"soldSeenAt")};
+}
+function renderStats(){
+  const box=$("#statsBody"),kind=S.statKind||"all",hadFocus=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.stat;
+  if(!S.dbReady){box.innerHTML=`<h1>Stats</h1><p class="lede">Loading homes…</p>`;return;}
+  const x=statsOf(kind),int=n=>Math.round(n).toLocaleString("en-US"),pct=n=>Math.round(n*100)+"%";
+  const one={all:"home",house:"house",condo:"condo",lot:"lot"}[kind],many=one+"s",cnt=n=>`${int(n)} ${n===1?one:many}`;
+  const monthName=m=>{const [y,n]=m.split("-").map(Number);return new Date(y,n-1,15).toLocaleDateString("en-US",{month:"short"})+(y!==+x.today.slice(0,4)?" "+y:"");};
+  const tile=(label,val,sub)=>`<div class="stile"><span>${label}</span><b>${val}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+  const tiles=a=>{const t=a.filter(Boolean);return `<div class="stiles">${t.join("")}</div>`;};
+  // One row per item: name, bar, value. Every value is written out, so nothing hides behind a tap.
+  const bars=(rows,show)=>{const top=Math.max(...rows.map(q=>q.v),0)||1;return `<ul class="sbars">${rows.map(q=>`<li><span class="sn">${esc(q.name)}${q.sub?`<small>${esc(q.sub)}</small>`:""}</span><span class="sb" aria-hidden="true"><i style="width:${q.v?Math.max(1.5,q.v/top*100).toFixed(1):0}%"></i></span><b class="num">${show(q.v)}</b></li>`).join("")}</ul>`;};
+  const card=(title,body,note)=>`<section class="scardx"><h2>${title}</h2>${body}${note?`<p class="hint">${note}</p>`:""}</section>`;
+  const byMonth=rows=>rows.map(q=>({name:monthName(q.m),v:q.n,sub:q.m===TRACK_START.slice(0,7)&&q.soldRow?"from the 19th":q.m===x.today.slice(0,7)?"so far":""}));
+  const best=(a,f)=>a.reduce((m,l)=>f(l)!=null&&(m==null||f(l)>f(m))?l:m,null);
+  const top=[["Lowest price",best(x.sale,l=>l.price?-l.price:null),l=>money(l.price)],["Highest price",best(x.sale,l=>l.price||null),l=>money(l.price)],
+    ["Biggest price cut",best(x.cuts.filter(l=>l.status==="Active"),l=>l.prevPrice-l.price),l=>"down "+money(l.prevPrice-l.price)],
+    ["For sale the longest",best(x.sale,l=>l.listedAt?daysFrom(l.listedAt,x.today):null),l=>int(daysFrom(l.listedAt,x.today))+" days"],
+    ["Newest",best(x.sale,l=>l.listedAt?Date.parse(l.listedAt):null),l=>{const n=daysFrom(l.listedAt,x.today);return n===0?"listed today":n===1?"1 day":int(n||0)+" days";}]].filter(q=>q[1]);
+  const priceTowns=x.towns.filter(t=>t.n>=3).sort((a,b)=>b.mid-a.mid),few=x.towns.filter(t=>t.n>0&&t.n<3).length;
+  box.innerHTML=`<div><h1>Stats</h1><p class="lede">Every home this site has tracked since Oct 19, 2026. Checked ${esc(checkedLabel(SNAP))}.</p></div>
+   <div class="seg" role="group" aria-label="Kind of home">${STAT_KINDS.map(([k,n])=>`<button type="button" data-stat="${k}" aria-pressed="${k===kind}">${n}</button>`).join("")}</div>
+   ${!x.all.length?`<p class="hint">None tracked yet.</p>`:`
+   <section class="scardx"><p class="shero"><b>${int(x.all.length)}</b> ${kind==="all"?"homes and lots":x.all.length===1?one:many} tracked</p>
+     ${tiles([tile("For sale now",int(x.sale.length)),tile("Under contract",int(x.pend.length)),tile("Sold",int(x.sold.length)),tile("Off the market",int(x.gone.length))])}
+     <p class="hint">Off the market means the listing went away. Some of those sold, some were withdrawn.</p></section>
+   ${x.sale.length?card("For sale now",tiles([kind!=="all"&&tile("Typical asking price",money(x.price)),kind!=="lot"&&x.ppsf!=null&&tile("Price per sq ft",money(x.ppsf)),x.days!=null&&tile("Days for sale",int(x.days)),x.cutShare!=null&&tile("Cut the price",pct(x.cutShare),kind!=="all"&&x.cuts.length?`typical last cut ${money(x.cutSize)}`:""),kind==="all"&&x.cuts.length&&tile("Typical last cut",money(x.cutSize))]),`Typical means the middle one: half are higher, half are lower.${x.cuts.length?" Price cuts also count homes under contract.":""}`):""}
+   ${kind==="all"?card("Typical asking price by kind",bars(x.kinds.filter(k=>k.n).map(k=>({name:k.name,sub:int(k.n)+" for sale",v:k.mid})),kmoney)):priceTowns.length?card("Typical asking price by town",bars(priceTowns.map(t=>({name:t.name,sub:int(t.n)+" for sale",v:t.mid})),kmoney),few?`Leaves out ${few} town${few===1?"":"s"} with only one or two for sale.`:""):""}
+   ${x.sale.length?card(`How many ${many} at each price`,bars(x.bands.map(b=>({name:b.name,v:b.n})),int),"For sale now."):""}
+   ${kind==="all"?card("Homes for sale by town",bars(x.towns.filter(t=>t.n).sort((a,b)=>b.n-a.n).map(t=>({name:t.name,v:t.n})),int)):""}
+   ${x.sold.length?card("Sold",tiles([tile("Typical last asking price",money(x.soldPrice)),x.soldDays!=null&&tile("Days from listed to sold",int(x.soldDays)),x.real>=10&&tile("Sold for",pct(x.realShare)+" of asking",`from ${int(x.real)} with a known price`)])+`<h3>Sold each month</h3>`+bars(byMonth(x.soldBy.map(q=>Object.assign({soldRow:1},q))),int),"By the day this site saw it was sold, so October has some that sold earlier. Most final prices aren't public, so this uses the last asking price."):""}
+   ${card("New on the market each month",bars(byMonth(x.listed),int),"By the day it was listed.")}
+   ${top.length?card("For sale now, the extremes",`<div class="stops">${top.map(([n,l,f])=>`<button type="button" class="stopbtn" data-open="${esc(l.id)}"><span class="sx"><small>${n}</small><b>${esc(l.address)}</b><small>${esc(l.area)}${kind==="all"?" · "+esc(KINDNAME[l.kind]):""}</small></span><b class="num">${esc(f(l))}</b></button>`).join("")}</div>`,"Tap one to see it."):""}`}`;
+  box.querySelectorAll("[data-stat]").forEach(b=>b.onclick=()=>{S.statKind=b.dataset.stat;renderStats();const n=box.querySelector(`[data-stat="${S.statKind}"]`);if(n)n.focus({preventScroll:true});});
+  box.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{S.statTop=$("#view-stats .page").scrollTop;go("map");S.cameFrom="stats-go";select(b.dataset.open,true);});
+  if(hadFocus){const n=box.querySelector(`[data-stat="${hadFocus}"]`);if(n)n.focus({preventScroll:true});}
 }
 
 /* ---------- add listing ---------- */
