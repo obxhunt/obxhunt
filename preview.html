@@ -606,7 +606,6 @@ details.pcard.fold{padding:0;gap:0}
         <div class="scroll" id="panelScroll">
           <div id="filterPane" hidden>
           <div class="filters" id="filters">
-          <div class="filters" id="filters">
             <details class="fg" open>
               <summary>Town or drive time <span class="sv" id="sv-where"></span></summary>
               <div class="fbody">
@@ -1042,7 +1041,7 @@ let map, markerLayer, landLayer, roadLayer, townLayer, radiusLayer, schoolLayer,
 const markers=new Map();
 function initMap(){
   map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:8,maxZoom:18,zoomSnap:0.5,preferCanvas:true,renderer:L.canvas({padding:.4,tolerance:innerWidth<900?14:4}),maxBounds:[[35.70,-76.25],[36.45,-75.30]]}).setView([36.06,-75.73],10.5);
-  map.on("moveend zoomend",updateSatLink);updateSatLink();
+  map.on("moveend zoomend",updateSatLink);map.on("zoomend",()=>setTimeout(tidyTowns,30));setTimeout(tidyTowns,400);updateSatLink();
   map.attributionControl.setPrefix(false).addAttribution(WEB?"Listings: Outer Banks MLS via Coldwell Banker":"Coastline: geo-maps (Natural Earth/OSM) · Pins: US Census geocoder");
   if(WEB){
     const esri=(svc)=>`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`;
@@ -1279,7 +1278,7 @@ function fitResults(){
   if(LV.on&&LV.follow)return; // following you: don't pull the map away
   const pts=RESULTS.map(l=>[l.lat,l.lng]);
   if(!pts.length) return; pts.push([FRF.lat,FRF.lng]);
-  map.fitBounds(pts,{padding:[40,40],maxZoom:14});
+  map.fitBounds(pts,fitPad(14));
 }
 
 /* ---------- panel controls ---------- */
@@ -1324,6 +1323,11 @@ function buildControls(){
   const st=STATUSES.filter(s=>f.statuses.includes(s));
   $("#sv-status").textContent=[st.length===3&&st.join()==="Active,Pending,Unverified"?"":st.map(statusName).join(", "),f.favOnly?"mine":"",f.savedAny?"saved":"",f.topPicks?"top picks":"",f.famFav?"family favorites":"",f.hideSeen?"not seen yet":"",f.familyAdded?"family-added":"",f.dom?(DOMS.find(x=>x[0]===f.dom)||[,""])[1].toLowerCase():""].filter(Boolean).join(" · ");
 }
+/* Keeps what's being shown clear of the search box, the buttons and, on a phone, the list. */
+function fitPad(z){const h=coverH();return innerWidth<900?{paddingTopLeft:[24,80],paddingBottomRight:[24,Math.min(h,map.getSize().y*0.6)+20],maxZoom:z}:{padding:[50,50],maxZoom:z};}
+/* Hides town names that would sit on top of each other when zoomed out. */
+function tidyTowns(){const kept=[];const fr=document.querySelector(".frf-pin");if(fr)kept.push(fr.getBoundingClientRect());
+  document.querySelectorAll("#map .town-label").forEach(e=>{e.style.visibility="";const a=e.getBoundingClientRect();if(!e.classList.contains("on")&&kept.some(b=>a.left<b.right+4&&a.right>b.left-4&&a.top<b.bottom&&a.bottom>b.top))e.style.visibility="hidden";else kept.push(a);});}
 function toggleTown(t){const f=S.f;if(f.mode==="commute"){f.mode="town";f.towns=[t];}else f.towns=f.towns.includes(t)?f.towns.filter(x=>x!==t):[...f.towns,t];changed(true);}
 function chipsOverlay(){
   const f=S.f,bar=$("#chipbar");bar.innerHTML="";
