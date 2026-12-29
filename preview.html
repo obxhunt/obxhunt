@@ -749,7 +749,6 @@ details.pcard.fold{padding:0;gap:0}
             <li><span class="kglyph">♥</span>On your own list</li>
             <li><span class="pill new">New this week</span>Became a top pick this week</li>
             <li><span class="kglyph" style="color:var(--good)">▼</span><span class="kglyph" style="color:var(--bad)">▲</span>The price went down or up</li>
-            <li><span class="kcount">3 / 5+</span>Photo number; "+" means there are more</li>
             <li><span class="kglyph">✉</span>Next to a name: email alerts are on</li>
           </ul>
         </div>
@@ -1109,7 +1108,7 @@ function initCarousel(el,l,o){
   o=o||{};let ended=false,total=null,cur=0,n=0;
   el.innerHTML=`<div class="ctrack"></div><span class="ccount" aria-live="polite"></span><button type="button" class="carr prev" aria-label="Previous photo">‹</button><button type="button" class="carr next" aria-label="Next photo">›</button>`;
   const tr=el.querySelector(".ctrack"),cnt=el.querySelector(".ccount");
-  const label=()=>{cnt.textContent=n?`${cur+1} / ${total!=null?total:n+"+"}`:"";if(total!=null&&cur+1===total&&o.more)cnt.textContent+="";};
+  const label=()=>{cnt.textContent=n?`Photo ${cur+1}${total!=null?" of "+total:""}`:"";if(total!=null&&cur+1===total&&o.more)cnt.textContent+="";};
   function add(){
     if(ended)return;const i=n++;const sl=document.createElement("div");sl.className="cslide";
     const im=document.createElement("img");im.alt=`Listing photo ${i+1} of ${l.address}`;im.decoding="async";if(o.lazy)im.loading="lazy";im.referrerPolicy="no-referrer";im.draggable=false;

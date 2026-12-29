@@ -1,1 +1,22 @@
-<!doctype html><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><body style="margin:0;background:#999"><iframe id="f" style="border:0;width:390px;height:760px;display:block;background:#fff" allow="geolocation"></iframe><script>const q=new URLSearchParams(location.search);f.style.width=(q.get("w")||390)+"px";f.style.height=(q.get("h")||760)+"px";f.src=(q.get("p")||"preview.html")+location.hash;</script>
+<!doctype html><meta name="robots" content="noindex"><body style="margin:0;background:#888;display:flex;gap:12px"><script>
+// test page: several phone-sized copies of the preview, each taken to a different screen
+const q=new URLSearchParams(location.search),W=+(q.get("w")||390),H=+(q.get("h")||844),Z=q.get("z"),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const page=q.get("p")||"preview.html";
+const at=(lat,lng,x)=>f=>{const g={watchPosition:ok=>{f.pos=(a,b,y)=>ok({coords:Object.assign({latitude:a,longitude:b,accuracy:12,speed:0,heading:null},y)});setTimeout(()=>f.pos(lat,lng,x),200);return 1},clearWatch(){}};Object.defineProperty(f.contentWindow.navigator,"geolocation",{value:g,configurable:true})};
+const c=s=>async f=>{const e=f.contentDocument.querySelector(s);if(!e)throw new Error("no "+s);e.click();await wait(500)};
+const chip=(b,t)=>f=>[...f.contentDocument.querySelectorAll(b+" .chip")].find(x=>x.textContent.replace("✓ ","")===t).click();
+const go=(s,y)=>f=>{f.contentDocument.querySelector(s).scrollTop=y};
+const town=t=>[c("#filterBtn"),chip("#townChips",t),c("#filterDone"),()=>wait(700)];
+const SETS={
+ a:[[],[c("#filterBtn")],[c("#sheetBtn"),go("#panelScroll",330)],[c("#keyBtn")]],
+ b:[[c("#sheetBtn"),c("#list .item")],[c("#sheetBtn"),c("#list .item"),go("#drawer .dbody",640)],[c("#sheetBtn"),c("#list .item"),go("#drawer .dbody",99999)],[c("#sheetBtn"),c("#list .item"),c("#dLoan")]],
+ c:[[...town("Kitty Hawk"),c("#tourBtn")],[at(36.075,-75.712),...town("Kitty Hawk"),c("#tourBtn"),c("#tourGo"),()=>wait(1500)],[at(36.075,-75.712),...town("Kitty Hawk"),c("#tourBtn"),c("#tourGo"),()=>wait(800),c('#tourCard [data-t="seen"]'),c('#tourCard [data-t="list"]'),()=>wait(500)],[at(36.075,-75.712,{speed:10,heading:60}),c("#liveBtn"),()=>wait(1500)]],
+ d:[[c("#tab-lists")],[c("#tab-users")],[...town("Duck"),c("#exportBtn")],[c("#list .heart")]],
+ e:[[c("#tab-lists"),async f=>f.contentDocument.querySelectorAll("#listPeople .chip")[1].click(),go("#view-lists .page",260)],[c("#tab-users"),go("#view-users .page",560)],[c("#sheetBtn"),c("#list .item"),c("#dSeen"),c("#dClose"),()=>wait(800)],[at(36.06,-76.6),c("#liveBtn"),()=>wait(900)]]};
+(async()=>{for(const st of SETS[q.get("s")||"a"].slice(0,+(q.get("n")||4))){const f=document.createElement("iframe");f.style.cssText=`border:0;width:${W}px;height:${H}px;background:#fff;flex:none`;f.src=page+"?r="+Math.random();document.body.appendChild(f);
+  await new Promise(r=>f.onload=r);await wait(700);if(Z){f.contentWindow.localStorage.setItem("obx.size",Z);f.contentDocument.documentElement.style.fontSize=16*Z+"px";}
+  f.contentWindow.sessionStorage.clear();
+  try{for(const s of st)await s(f);}catch(e){document.title="ERR "+e.message;}
+  f.contentWindow.localStorage.removeItem("obx.tour");f.contentWindow.localStorage.removeItem("obx.visited");f.contentWindow.sessionStorage.clear();f.contentWindow.localStorage.removeItem("obx.size");}
+ document.title=document.title||"done";})();
+</script>
