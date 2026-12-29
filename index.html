@@ -581,6 +581,7 @@ details.pcard.fold{padding:0;gap:0}
 .vline{font-weight:600;color:var(--good);font-size:1rem}
 .ibtns{display:grid;grid-template-columns:1fr 1fr}.actions.two{grid-template-columns:1fr 1fr}
 .btn[aria-pressed="true"].fav,#dFav[aria-pressed="true"],#dSeen[aria-pressed="true"],[data-t="fav"][aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg.stack{display:flex;flex-direction:column}.seg.stack button{width:100%;min-height:50px}.seg.stack button+button{border-left:0;border-top:1px solid var(--line)}
 </style>
 </head><body>
 <div id="lock" hidden><div class="box"><h1>OBX House Hunt</h1><p>The homes didn't load. Check your internet connection, then try again.</p><p><button class="btn pri" type="button" onclick="location.reload()">Try again</button></p></div></div>
@@ -789,7 +790,7 @@ details.pcard.fold{padding:0;gap:0}
             <li><b>Mark a home as seen:</b> open it and tap <b>Mark as seen</b>. It gets a check mark on the map.</li>
             <li><b>Drive around:</b> tap <b>Show where I am</b>. The blue dot moves with you and the closest home shows at the top.</li>
             <li><b>Get directions:</b> open a home and tap <b>Directions</b>.</li>
-            <li><b>Tour homes by car:</b> choose <b>Filters</b>, then tap <b>Drive these homes</b>. Tap <b>Go</b> for directions, come back, and tap <b>Seen it, next home</b>.</li>
+            <li><b>Tour homes by car:</b> choose <b>Filters</b>, then tap <b>Drive these homes</b>. It starts from where you are, or you can pick the south or north end. Tap <b>Go</b> for directions, come back, and tap <b>Seen it, next home</b>.</li>
             <li><b>Print a list:</b> tap <b>Print or save</b>.</li>
           </ul></details>
         <div class="pcard" id="familyLink" hidden style="max-width:620px"></div>
@@ -1467,29 +1468,44 @@ function openExport(pid,who){
   const rows=exportRows(pid);if(!rows.length){toast("There are no homes in this list");return;}
   const n=rows.length,rs=rows.filter(canRoute),ok=rs.length>0&&rs.length<=ROUTE_MAX,same=ok&&tourFor(rs.map(r=>r.id));
   $("#exportBody").innerHTML=`<p style="margin:0"><b>${n.toLocaleString()} home${n===1?"":"s"}</b> ${pid==="__filter"?"match your filters":pid==="__fav"?"in Family favorites":pid==="__top"?"in Top picks":`on ${esc(who)}'s list`}.${pid==="__filter"?`<br><span class="hint">${esc(filterSummary())}</span>`:""}</p>
-    ${ok?(same?`<p class="hint" style="margin:0">Your tour already has these homes, so the PDF uses the same stop numbers.</p>`:endPicker()):""}
+    ${ok?(same?`<p class="hint" style="margin:0">Your tour already has these homes, so the PDF uses the same stop numbers.</p>`:endPicker("south")):""}
     <button class="btn big pri" type="button" data-x="pdf">Printable PDF${ok?" with map and driving route":" with map"}</button>
     <button class="btn big" type="button" data-x="xlsx">Excel spreadsheet</button>
     ${ok?`<button class="btn big" type="button" data-x="tour">${same?"Go to your tour":"Drive these homes"}</button>`:rs.length?`<p class="hint" style="margin:0">Driving routes work for up to ${ROUTE_MAX} homes. Use Filters to choose a town or price first.</p>`:""}`;
   wireEnds($("#exportBody"));
   $("#exportBody").querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;
     try{if(b.dataset.x==="xlsx")await exportExcel(pid,who);else if(b.dataset.x==="pdf")await exportPdf(pid,who);
-      else if(same)tourDrive(true);else tourStart(rs.map(r=>r.id),pid==="__filter"?filterSig():null);
+      else if(same)tourDrive(true);else{tourSetup(rs.map(r=>r.id),pid==="__filter"?filterSig():null);return;}
       $("#exportModal").hidden=true;}
     catch(e){console.error(e);toast("That didn't work. Check your connection and try again.");}finally{b.disabled=false;}});
   $("#exportModal").hidden=false;
 }
 
 /* ---------- drive tour ----------
-   A tour is a list of homes in a fixed order. The order depends only on the homes and on which end you start from, never on where
-   the phone is, so every phone, the PDF and the Apple Maps links agree. Nothing renumbers it except "Update the tour". */
-const END={v:"south"};
-function endPicker(){return `<div class="f">Which end do you want to start from?<div class="seg" role="group" aria-label="Which end to start from" style="margin-top:6px;display:flex"><button type="button" data-end="south" aria-pressed="${END.v==="south"}">South (Manteo side)</button><button type="button" data-end="north" aria-pressed="${END.v==="north"}">North (Duck side)</button></div></div>`;}
+   A tour is a list of homes in a fixed order. The order is worked out once, when it starts: from where the phone is, or from the south
+   or north end. After that it stays put, so the map, the PDF and any phone it's sent to agree. Only "Update the tour" and
+   "Start again from where I am" renumber it. Printing starts at an end unless you pick otherwise, so two printouts always match.
+   The position is used once for the order and is never saved. */
+const END={v:"here"};
+function endPicker(v){END.v=v;return `<div class="f">Where do you want to start?<div class="seg stack" role="group" aria-label="Where to start" style="margin-top:6px">${[["here","From where I am now"],["south","From the south (Manteo side)"],["north","From the north (Duck side)"]].map(([k,n])=>`<button type="button" data-end="${k}" aria-pressed="${v===k}">${n}</button>`).join("")}</div></div>`;}
 function wireEnds(box){box.querySelectorAll("[data-end]").forEach(b=>b.onclick=()=>{END.v=b.dataset.end;box.querySelectorAll("[data-end]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});}
 function filterSig(){const f=Object.assign({},S.f);delete f.sort;delete f.fv;return JSON.stringify(f);}
 /* Driving order from the US-64 bridge to the US-158 bridge (or the other way round). Homes are put in a fixed order first, so the answer is always the same. */
-function tourOrder(ids,end){
+function tourEntry(p){return inArea(p)?p:p.lat>36.2?US158_OUT:US64_IN;} // still on the way here: start at the bridge you'll come over
+/* Where the phone is right now, or null. Turns on the blue dot, so the phone asks only once. */
+async function whereNow(){if(!LV.on)liveStart();for(let i=0;i<60&&LV.on&&!LV.pos;i++)await new Promise(r=>setTimeout(r,200));return LV.on&&LV.pos?{lat:LV.pos.lat,lng:LV.pos.lng}:null;}
+/* The order for a start choice. If the phone can't be found it starts from the south, so nobody gets stuck. */
+async function tourPlan(ids,end){
+  if(end!=="here")return {ids:tourOrder(ids,end),end};
+  const p=await whereNow();if(p)return {ids:tourOrder(ids,"here",p),end};
+  toast("Couldn't find where you are, so this starts from the south");return {ids:tourOrder(ids,"south"),end:"south"};
+}
+function tourOrder(ids,end,from){
   const st=ids.slice().sort().map(id=>S.listings.get(id)).filter(l=>l&&l.lat!=null);if(!st.length)return [];
+  const pts=st.map(l=>({lat:l.lat,lng:l.lng,area:l.area}));
+  if(end==="here"&&from){ // the closest home by road comes first, then the shortest way round the rest
+    const m=driveMatrix([tourEntry(from)].concat(pts))[0].slice(1),a=m.indexOf(Math.min(...m)),rest=pts.map((_,i)=>i).filter(i=>i!==a);
+    return [a].concat(rest.length?planRoute(pts[a],rest.map(i=>pts[i])).order.map(i=>rest[i]):[]).map(i=>st[i].id);}
   const o=planRoute(US64_IN,st.map(l=>({lat:l.lat,lng:l.lng,area:l.area})),US158_OUT).order.map(i=>st[i].id);return end==="north"?o.reverse():o;
 }
 const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
@@ -1508,15 +1524,19 @@ function openTourLink(tokens){
   if(!(S.tour&&S.tour.ids.join()===ids.join()))S.tour={ids,done:{},hist:[],cur:null,sig:null};
   tourDrive(true);if(ids.length<tokens.length)toast(`${tokens.length-ids.length} home${tokens.length-ids.length===1?" is":"s are"} no longer listed`);
 }
-function tourStart(ids,sig){S.tour={ids:tourOrder(ids,END.v),done:{},hist:[],cur:null,sig:sig||null,end:END.v};tourDrive(true);}
+async function tourStart(ids,sig){const t=await tourPlan(ids,END.v);S.tour={ids:t.ids,done:{},hist:[],cur:null,sig:sig||null,end:t.end};tourDrive(true);}
 function tourAsk(){ // the "Drive these homes" button
   if(S.tour){tourDrive(true);return;}
-  const ids=RESULTS.filter(canRoute).map(l=>l.id);
+  tourSetup(RESULTS.filter(canRoute).map(l=>l.id),filterSig());
+}
+function tourSetup(ids,sig){ // asks where to start
   if(!ids.length){toast("No homes on the map fit your filters");return;}
   if(ids.length>ROUTE_MAX){message("Choose fewer homes first",`<p>Your filters show ${ids.length} homes. A tour can have up to ${ROUTE_MAX}.</p><p>Tap <b>Filters</b> and choose a town, a price, or <b>Only homes I saved</b>.</p>`);return;}
   $("#exportTitle").textContent="Drive these homes";
-  $("#exportBody").innerHTML=`<p style="margin:0"><b>${ids.length} home${ids.length===1?"":"s"}</b> in driving order. The next one is always picked for you.</p>${endPicker()}<button class="btn big pri" type="button" id="tourGo">Start the tour</button>`;
-  wireEnds($("#exportBody"));$("#tourGo").onclick=()=>{$("#exportModal").hidden=true;$("#exportTitle").textContent="Print or save";tourStart(ids,filterSig());liveAuto(true);};
+  $("#exportBody").innerHTML=`<p style="margin:0"><b>${ids.length} home${ids.length===1?"":"s"}</b> in driving order. The next one is always picked for you.</p>${endPicker("here")}<button class="btn big pri" type="button" id="tourGo">Start the tour</button>`;
+  wireEnds($("#exportBody"));$("#tourGo").onclick=async e=>{const b=e.currentTarget;b.disabled=true;if(END.v==="here")b.textContent="Finding where you are…";
+    try{await tourStart(ids,sig);}finally{$("#exportModal").hidden=true;$("#exportTitle").textContent="Print or save";}
+    if(S.tour.end!=="south"||END.v!=="here")liveAuto(true);};
   $("#exportModal").hidden=false;
 }
 function tourDrive(on){
@@ -1535,12 +1555,15 @@ function tourUndo(){const t=S.tour,id=t.hist.pop();if(!id)return;delete t.done[i
 function tourNext(id){const t=S.tour;delete t.done[id];t.hist=t.hist.filter(x=>x!==id);t.cur=id;tourDrive(true);}
 function tourStale(){return !!(S.tour&&S.tour.sig&&S.tour.sig!==filterSig()&&!sameSet(S.tour.ids,RESULTS.filter(canRoute).map(l=>l.id)));}
 function tourUpdate(){const ids=RESULTS.filter(canRoute).map(l=>l.id);if(!ids.length||ids.length>ROUTE_MAX){toast(ids.length?`That's ${ids.length} homes. A tour can have up to ${ROUTE_MAX}.`:"No homes fit your filters");return;}
-  const done={};ids.forEach(id=>{if(S.tour.done[id])done[id]=S.tour.done[id];});S.tour={ids:tourOrder(ids,S.tour.end||"south"),done,hist:[],cur:null,sig:filterSig(),end:S.tour.end,drive:S.tour.drive};keepTour();render();tourLook();toast("Tour updated. The stop numbers are new.");}
+  tourAgain(ids,S.tour.end||"south").then(()=>toast("Tour updated. The stop numbers are new."));}
+/* New order for the homes still to see. From where you are, the ones already seen or skipped keep the first numbers. */
+async function tourAgain(ids,end){const o=S.tour,past=end==="here"?o.ids.filter(id=>o.done[id]&&ids.includes(id)):[],t=await tourPlan(ids.filter(id=>!past.includes(id)),end),done={};
+  ids.forEach(id=>{if(o.done[id])done[id]=o.done[id];});S.tour={ids:past.concat(t.ids),done,hist:o.hist.filter(id=>done[id]),auto:o.auto,cur:null,sig:o.sig?filterSig():null,end:t.end,drive:o.drive};keepTour();render();tourLook();}
 async function tourShare(){const url=tourUrl(S.tour.ids);
   if(navigator.share){try{await navigator.share({title:"OBX House Hunt tour",text:`House tour, ${S.tour.ids.length} homes`,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it in a text message.");}catch(e){message("Copy this link",`<textarea rows="4" readonly>${esc(url)}</textarea>`);}}
 const staleBox=()=>tourStale()?`<div class="stale"><b>Your filters changed.</b> The tour still has the same homes.<div class="lrow"><button class="btn" type="button" data-t="update">Update the tour</button><button class="btn" type="button" data-t="keep">Keep it as it is</button></div></div>`:"";
-const TOUR_DO={update:()=>tourUpdate(),keep:()=>{S.tour.sig=filterSig();keepTour();render();},seen:()=>tourMark("seen"),skip:()=>tourMark("skip"),undo:()=>tourUndo(),share:()=>tourShare(),
+const TOUR_DO={again:async()=>{await tourAgain(S.tour.ids,"here");tourDrive(true);if(S.tour.end==="here")toast("New order from where you are. The stop numbers are new.");},update:()=>tourUpdate(),keep:()=>{S.tour.sig=filterSig();keepTour();render();},seen:()=>tourMark("seen"),skip:()=>tourMark("skip"),undo:()=>tourUndo(),share:()=>tourShare(),
   drive:()=>{tourDrive(true);liveAuto(true);},list:()=>{S.routeOpen=true;tourDrive(false);if(innerWidth<900)setSheet("full");$("#panelScroll").scrollTop=0;},
   save:()=>toggleSave(tourCur()),fav:()=>toggleFav(tourCur()),open:()=>select(tourCur(),false),over:()=>{S.tour.done={};S.tour.hist=[];S.tour.cur=null;keepTour();render();tourLook();},
   end:()=>{S.tour=null;keepTour();document.getElementById("view-map").classList.remove("touring");render();toast("Tour removed");}};
@@ -1578,6 +1601,7 @@ function drawRoute(){
   box.innerHTML=`${staleBox()}<details class="fold" ${S.routeOpen?"open":""}><summary>Your tour: ${stops.length} stop${stops.length===1?"":"s"}</summary><div class="foldin">
     <button class="btn big pri" type="button" data-t="drive">${Object.keys(t.done).length?"Keep driving":"Start driving"}</button>
     <button class="btn big" type="button" data-t="share" style="margin-top:8px">Send this tour to another phone</button>
+    <button class="btn big" type="button" data-t="again" style="margin-top:8px">Start again from where I am</button>
     ${legs.map(g=>{const u=routeLinks(g.map(x=>x.l));return `<div class="leg"><h3>Stops ${g[0].n} to ${g[g.length-1].n}</h3><ol>${g.map(({n,id,l})=>`<li><button type="button" class="stopbtn${t.done[id]?" done":""}" data-id="${esc(l.id)}"><span class="kstop${id===cur?" cur":""}">${n}</span><span><b>${esc(l.address)}</b><br><span class="hint">${t.done[id]?(t.done[id]==="seen"?"✓ Seen · ":"Skipped · "):""}${esc(l.area)} · ${money(l.price)}</span></span></button></li>`).join("")}</ol>
       <a class="btn" target="_blank" rel="noopener" href="${esc(APPLE_DEVICE?u.apple:u.google)}">All of stops ${g[0].n} to ${g[g.length-1].n} in ${APPLE_DEVICE?"Apple":"Google"} Maps</a></div>`;}).join("")}
     <button class="btn" type="button" data-t="end">Remove this tour</button></div></details>`;
@@ -2219,7 +2243,7 @@ async function exportMap(rows,W,H,dots){
 async function exportMapBare(rows,W,H,dots){const keep=window.Image;window.Image=function(){const o={};setTimeout(()=>o.onerror&&o.onerror(),0);return o;};try{return await exportMap(rows,W,H,dots);}finally{window.Image=keep;}}
 const ROUTE_MAX=60;
 const canRoute=r=>r.lat!=null&&!["Sold","Gone"].includes(r.status);
-async function exportPdf(pid,who){
+async function exportPdf(pid,who){const from=END.v;
   let rows=exportRows(pid);if(!rows.length)return;
   const big=rows.filter(canRoute).length>ROUTE_MAX;
   toast(big?"Making the PDF…":"Planning the route and making the PDF…");
@@ -2227,7 +2251,7 @@ async function exportPdf(pid,who){
   // route: the tour's own order and numbers when these homes are already a tour; otherwise a new tour in the same fixed order
   const onRoute=big?[]:rows.filter(canRoute),offRoute=rows.filter(r=>!onRoute.includes(r));
   let tour=onRoute.length?tourFor(onRoute.map(r=>r.id)):null;
-  if(onRoute.length&&!tour)tour={ids:tourOrder(onRoute.map(r=>r.id),END.v),done:{},hist:[],cur:null,sig:pid==="__filter"?filterSig():null,end:END.v};
+  if(onRoute.length&&!tour){const t=await tourPlan(onRoute.map(r=>r.id),from);tour={ids:t.ids,done:{},hist:[],cur:null,sig:pid==="__filter"?filterSig():null,end:t.end};}
   const routed=tour?tour.ids.map(id=>onRoute.find(r=>r.id===id)):[],plan={legMins:routed.length?legTimes(routed):[]};plan.mins=plan.legMins.reduce((a,b)=>a+b,0);
   rows=routed.concat(offRoute);rows.forEach((r,i)=>{r.n=i+1;r.leg=i<routed.length?Math.floor(i/LEG_STOPS)+1:null;r.dir=r.lat!=null||r.address?Object.assign(dirLinks(r),{place:placeLink(r,r.n)}):null;});
   const legs=[];for(let s=0;s<routed.length;s+=LEG_STOPS){const st=routed.slice(s,s+LEG_STOPS);legs.push({stops:st,from:s+1,to:s+st.length,mins:plan.legMins[legs.length],url:routeLinks(st)[PDF_MAPS]});}
@@ -2235,7 +2259,7 @@ async function exportPdf(pid,who){
   const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"landscape",unit:"pt",format:"letter"});
   const PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=30,mapW=PW-2*M;
   doc.setFont("helvetica","normal");doc.setFontSize(8.5);
-  const introLines=doc.splitTextToSize(`Stop numbers are the driving order, starting from the ${tour&&tour.end==="north"?"north":"south"} end. They stay the same wherever and whenever this is printed. Tap a leg or scan its code to open it in ${PDF_MAPS_NAME}; open the next leg when you finish one.`,PW-2*M-82);
+  const introLines=doc.splitTextToSize(`Stop numbers are the driving order${!tour||!tour.end?"":tour.end==="here"?", starting from where the phone was when the tour was made":`, starting from the ${tour.end} end`}. They match the tour on the phone that printed this. Tap a leg or scan its code to open it in ${PDF_MAPS_NAME}; open the next leg when you finish one.`,PW-2*M-82);
   const PER_ROW=4,CARD_H=132,legRows=Math.ceil(legs.length/PER_ROW),routeH=legs.length?20+introLines.length*10+legRows*(CARD_H+8):0;
   const mapH=Math.max(230,Math.min(390,PH-2*M-36-12-routeH));
   const canvas=await exportMap(rows,Math.round(mapW*2),Math.round(mapH*2),big);
