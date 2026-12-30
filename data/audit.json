@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-30T14:03:16.591Z",
+ "checkedAt": "2026-12-30T17:02:49.540Z",
  "asOf": "2026-12-30",
  "totals": {
   "listings": 936,
-  "active": 489,
-  "pending": 110,
+  "active": 491,
+  "pending": 108,
   "gone": 128
  },
  "onMarketByTown": {
@@ -40,7 +40,7 @@
    "listedAt": "2026-08-28",
    "mls": "133904",
    "url": "https://www.coldwellbanker.com/nc/grandy/106-admirals-view-dr/lid-P00800000HGQGyfmw32YG5cSyC9lXhioSpOrAyNt",
-   "cbUpdated": "2026-12-30T13:32"
+   "cbUpdated": "2026-12-30T16:19"
   },
   {
    "address": "337 Sea Oats Trail",
@@ -565,7 +565,7 @@
    "listedAt": "2026-09-10",
    "mls": "134040",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/118-colleton-ln/lid-P00800000HH6EzxdSxTV99ojkIyA7TdKr0u7gCcQ",
-   "cbUpdated": "2026-12-30T13:33"
+   "cbUpdated": "2026-12-30T16:19"
   },
   {
    "address": "5012 Ride Lane",
