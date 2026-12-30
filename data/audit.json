@@ -1,16 +1,16 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-30T17:02:49.540Z",
+ "checkedAt": "2026-12-30T20:02:57.644Z",
  "asOf": "2026-12-30",
  "totals": {
   "listings": 936,
   "active": 491,
-  "pending": 108,
+  "pending": 107,
   "gone": 128
  },
  "onMarketByTown": {
   "Point Harbor": 4,
-  "Manteo": 44,
+  "Manteo": 43,
   "Powells Point": 17,
   "Harbinger": 2,
   "Kitty Hawk": 61,
@@ -40,7 +40,7 @@
    "listedAt": "2026-08-28",
    "mls": "133904",
    "url": "https://www.coldwellbanker.com/nc/grandy/106-admirals-view-dr/lid-P00800000HGQGyfmw32YG5cSyC9lXhioSpOrAyNt",
-   "cbUpdated": "2026-12-30T16:19"
+   "cbUpdated": "2026-12-30T19:49"
   },
   {
    "address": "337 Sea Oats Trail",
@@ -565,7 +565,7 @@
    "listedAt": "2026-09-10",
    "mls": "134040",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/118-colleton-ln/lid-P00800000HH6EzxdSxTV99ojkIyA7TdKr0u7gCcQ",
-   "cbUpdated": "2026-12-30T16:19"
+   "cbUpdated": "2026-12-30T18:54"
   },
   {
    "address": "5012 Ride Lane",
@@ -655,7 +655,7 @@
    "listedAt": "2026-09-12",
    "mls": "134066",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2011-portsmouth-st/lid-P00800000HHCe3EtRVQgnyKksJMi6BMK3yeLHrtg",
-   "cbUpdated": "2026-12-23T16:46"
+   "cbUpdated": "2026-12-30T19:49"
   },
   {
    "address": "4528 Johnston Lane",
