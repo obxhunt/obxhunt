@@ -1,12 +1,12 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2026-12-31T17:02:58.045Z",
+ "checkedAt": "2026-12-31T20:02:53.403Z",
  "asOf": "2026-12-31",
  "totals": {
-  "listings": 938,
-  "active": 491,
+  "listings": 939,
+  "active": 493,
   "pending": 108,
-  "gone": 129
+  "gone": 128
  },
  "onMarketByTown": {
   "Point Harbor": 4,
@@ -15,7 +15,7 @@
   "Harbinger": 2,
   "Kitty Hawk": 61,
   "Southern Shores": 27,
-  "Kill Devil Hills": 201,
+  "Kill Devil Hills": 203,
   "Jarvisburg": 38,
   "Nags Head": 121,
   "Duck": 38,
@@ -27,6 +27,21 @@
  "batchSize": 51,
  "rotationKey": "2026-12-31",
  "sample": [
+  {
+   "address": "1401 S Virginia Dare Trail Unit 12",
+   "town": "Kill Devil Hills",
+   "price": 499900,
+   "status": "Active",
+   "kind": "condo",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 936,
+   "acres": null,
+   "listedAt": "2026-09-17",
+   "mls": "134109",
+   "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1401-s-virginia-dare-trl--12/lid-P00800000HHSI08oR3KxGruaIp3K0sbGSZLVrVHR",
+   "cbUpdated": "2026-12-23T16:46"
+  },
   {
    "address": "2508 Neptune Way Unit 2508",
    "town": "Kitty Hawk",
@@ -280,7 +295,7 @@
    "listedAt": "2026-09-27",
    "mls": "134197",
    "url": "https://www.coldwellbanker.com/nc/nags-head/500-w-villa-dunes-dr--k6/lid-P00800000HHyTwIkpHdrfkdo77CGEDCSWvDeqINv",
-   "cbUpdated": "2026-12-31T02:59"
+   "cbUpdated": "2026-12-31T16:47"
   },
   {
    "address": "115 A Ocean Bay Boulevard",
@@ -340,7 +355,7 @@
    "listedAt": "2026-10-01",
    "mls": "134229",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/2009-wrightsville-blvd--4b/lid-P00800000HIBBkBnSuBuu4tjHMfVuxPa8m0wp6RR",
-   "cbUpdated": "2026-12-31T02:59"
+   "cbUpdated": "2026-12-31T16:47"
   },
   {
    "address": "120 Jay Crest Road",
@@ -776,21 +791,6 @@
    "mls": "134322",
    "url": "https://www.coldwellbanker.com/nc/manteo/207-queen-elizabeth-ave-unit-9/lid-P00800000HIaqiEpNgu8IUd0Xt3YVJAHG3oTHPqO",
    "cbUpdated": "2026-12-23T08:56"
-  },
-  {
-   "address": "213 Pirates Way Unit 213",
-   "town": "Manteo",
-   "price": 420000,
-   "status": "Active",
-   "kind": "condo",
-   "beds": 2,
-   "baths": 2,
-   "sqft": 981,
-   "acres": null,
-   "listedAt": "2026-10-09",
-   "mls": "134323",
-   "url": "https://www.coldwellbanker.com/nc/manteo/213-pirates-way/lid-P00800000HIaqjNbCW4kZzQxwJYJqb58xFmUMK0b",
-   "cbUpdated": "2026-12-23T16:46"
   }
  ]
 }
