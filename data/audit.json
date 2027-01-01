@@ -1,11 +1,11 @@
 {
  "note": "Daily spot-check sample for the OBX House Hunt site. Public MLS facts only.",
- "checkedAt": "2027-01-01T11:02:56.363Z",
+ "checkedAt": "2027-01-01T14:03:16.378Z",
  "asOf": "2027-01-01",
  "totals": {
-  "listings": 940,
-  "active": 494,
-  "pending": 108,
+  "listings": 942,
+  "active": 497,
+  "pending": 107,
   "gone": 128
  },
  "onMarketByTown": {
@@ -15,10 +15,10 @@
   "Harbinger": 2,
   "Kitty Hawk": 62,
   "Southern Shores": 27,
-  "Kill Devil Hills": 203,
+  "Kill Devil Hills": 204,
   "Jarvisburg": 38,
   "Nags Head": 121,
-  "Duck": 38,
+  "Duck": 39,
   "Grandy": 44,
   "Wanchese": 4
  },
@@ -27,6 +27,21 @@
  "batchSize": 51,
  "rotationKey": "2027-01-01",
  "sample": [
+  {
+   "address": "207 Queen Elizabeth Avenue Unit 9",
+   "town": "Manteo",
+   "price": 449000,
+   "status": "Pending",
+   "kind": "condo",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 997,
+   "acres": null,
+   "listedAt": "2026-10-09",
+   "mls": "134322",
+   "url": "https://www.coldwellbanker.com/nc/manteo/207-queen-elizabeth-ave-unit-9/lid-P00800000HIaqiEpNgu8IUd0Xt3YVJAHG3oTHPqO",
+   "cbUpdated": "2026-12-23T08:56"
+  },
   {
    "address": "213 Pirates Way Unit 213",
    "town": "Manteo",
@@ -415,7 +430,7 @@
    "listedAt": "2026-10-16",
    "mls": "134401",
    "url": "https://www.coldwellbanker.com/nc/kill-devil-hills/1529-sir-walter-rd/lid-P00800000HIxYptfnBkfjSPyZuNDoiy4Yan8tJ4F",
-   "cbUpdated": "2027-01-01T02:50"
+   "cbUpdated": "2027-01-01T11:35"
   },
   {
    "address": "109 Colleton Lane",
@@ -775,21 +790,6 @@
    "listedAt": "2026-10-24",
    "mls": "134469",
    "url": "https://www.coldwellbanker.com/nc/nags-head/4704-s-virginia-dare-trl/lid-P00800000HJM53GeMBM0bPYmk5ujpOQq4CIomtAO",
-   "cbUpdated": "2026-12-23T16:46"
-  },
-  {
-   "address": "168 Yacht Club Court",
-   "town": "Manteo",
-   "price": 350000,
-   "status": "Active",
-   "kind": "lot",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": null,
-   "listedAt": "2026-10-25",
-   "mls": "134472",
-   "url": "https://www.coldwellbanker.com/nc/manteo/168-yacht-club-ct-slp-168/lid-P00800000HJPtIme2aDlftqfakndNw62gHWSycTE",
    "cbUpdated": "2026-12-23T16:46"
   }
  ]
